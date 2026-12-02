@@ -37,14 +37,6 @@ html[data-gs-preset] {
   gap: 0.25rem;
 }
 
-.gs-tabs-row::before {
-  content: "/";
-  margin: 0 0.5rem 0 0.25rem;
-  color: var(--gs-border);
-  font-size: 1.25rem;
-  font-weight: 300;
-}
-
 .gs-tabs-row > a {
   height: auto;
   padding: 0.3125rem 0.625rem;
@@ -207,21 +199,22 @@ html[data-gs-preset] {
   color: var(--gs-text-secondary);
 }
 
-.gs-sidebar-list > a:hover,
-.gs-sidebar-root:hover {
-  background: var(--template-pill);
+.gs-sidebar-list > a:not([aria-current="page"]):hover,
+.gs-sidebar-root:not([aria-current="page"]):hover {
+  background: transparent;
   color: var(--gs-text);
 }
 
 .gs-sidebar-list > a[aria-current="page"] {
   border-color: transparent;
-  background: var(--template-pill);
+  background: transparent;
   box-shadow: none;
 }
 
 .gs-sidebar-list > a[aria-current="page"],
-.gs-sidebar-groups details details[data-gs-active-group] > summary {
-  color: var(--gs-text);
+.gs-sidebar-groups details details[data-gs-active-group] > summary,
+.gs-sidebar-groups details details[data-gs-active-group] > summary > .gs-nav-icon {
+  color: var(--gs-nav-active-text);
   text-shadow: -0.2px 0 0 currentColor, 0.2px 0 0 currentColor;
 }
 
@@ -232,7 +225,7 @@ html[data-gs-preset] {
 }
 
 .gs-sidebar-list > a[aria-current="page"] > .gs-nav-icon {
-  color: var(--gs-color-primary);
+  color: var(--gs-nav-active-text);
 }
 
 .gs-sidebar-groups summary::after {
