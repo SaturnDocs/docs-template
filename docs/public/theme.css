@@ -284,7 +284,8 @@ html[data-gs-preset] {
   border-inline-start-color: var(--gs-color-primary);
 }
 
-#gs-toc-title {
+#gs-toc-title,
+.gs-page-tools-title {
   color: var(--gs-text-muted);
   font-size: 0.6875rem;
   font-weight: 500;
