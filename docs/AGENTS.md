@@ -5,7 +5,7 @@ This directory is the source of a SaturnDocs site. SaturnDocs builds and publish
 ## Layout
 
 - `docs.json`: site settings and navigation.
-- `pages/`: one `.md` or `.mdx` file per page. Each page needs a `title` in its frontmatter.
+- `pages/`: one `.md` or `.mdx` file per page. Each page needs a `title` and an `icon` in its frontmatter. Give every navigation group in `docs.json` an `icon` too. Use a Lucide icon name, such as `rocket` or `book-open`.
 - `public/`: images and other files, served from the site root.
 - `openapi/`: OpenAPI specifications.
 

@@ -6,17 +6,9 @@
     "primary": "#4F46E5"
   },
   "header": {
-    "logoPlacement": "sidebar",
-    "searchPlacement": "sidebar",
-    "links": [
-      {
-        "label": "Website",
-        "href": "https://example.com"
-      }
-    ],
     "cta": {
-      "label": "Get started",
-      "href": "/quickstart"
+      "label": "Sign in",
+      "href": "https://example.com"
     }
   },
   "ai": {
@@ -33,7 +25,8 @@
           "index",
           "quickstart",
           "concepts"
-        ]
+        ],
+        "icon": "rocket"
       }
     ]
   },
