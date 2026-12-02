@@ -201,7 +201,6 @@ html[data-gs-preset] {
 
 .gs-sidebar-list > a:not([aria-current="page"]):hover,
 .gs-sidebar-root:not([aria-current="page"]):hover {
-  background: transparent;
   color: var(--gs-text);
 }
 
