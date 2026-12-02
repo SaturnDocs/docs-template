@@ -322,6 +322,10 @@ html:root .gs-tabs-row > a[aria-current="page"]::after {
     padding-inline: 1rem;
   }
 
+  .gs-site-header::after {
+    display: none;
+  }
+
   .gs-header-actions .gs-search-trigger {
     width: 2rem;
     height: 2rem;
