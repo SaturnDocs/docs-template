@@ -5,6 +5,26 @@
   "colors": {
     "primary": "#4F46E5"
   },
+  "header": {
+    "logoPlacement": "sidebar",
+    "searchPlacement": "sidebar",
+    "links": [
+      {
+        "label": "Website",
+        "href": "https://example.com"
+      }
+    ],
+    "cta": {
+      "label": "Get started",
+      "href": "/quickstart"
+    }
+  },
+  "ai": {
+    "triggerPlacement": "floating"
+  },
+  "footer": {
+    "attribution": "logo"
+  },
   "navigation": {
     "groups": [
       {

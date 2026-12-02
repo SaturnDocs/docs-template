@@ -1,0 +1,208 @@
+html:root {
+  --gs-header-border: color-mix(in oklab, var(--gs-border) 70%, transparent);
+}
+
+.gs-site-header {
+  box-shadow: none;
+}
+
+.gs-header-brand,
+#gs-sidebar {
+  border-color: var(--gs-header-border);
+}
+
+#gs-sidebar .gs-search-trigger {
+  border-color: color-mix(in oklab, var(--gs-text-faint) 30%, transparent);
+  background: var(--gs-surface);
+}
+
+.gs-sidebar-content {
+  padding-inline: 1rem;
+}
+
+.gs-tabs-row > a {
+  color: var(--gs-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
+
+  &::after {
+    position: absolute;
+  }
+}
+
+.gs-tabs-row > a:not([aria-current="page"]):hover,
+.gs-tabs-row > a[aria-current="page"] {
+  color: var(--gs-text);
+}
+
+html:root .gs-tabs-row > a[aria-current="page"]::after {
+  height: 1.5px;
+  border-radius: 0;
+  background: var(--gs-nav-active-text);
+}
+
+.gs-header-link,
+.gs-header-cta {
+  height: auto;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid;
+  border-radius: 6px;
+  font-weight: 400;
+  line-height: 1.25rem;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.gs-header-link {
+  border-color: var(--gs-border);
+  color: var(--gs-text);
+}
+
+.gs-header-link:hover {
+  border-color: var(--gs-color-primary);
+  color: var(--gs-color-primary);
+}
+
+.gs-header-cta {
+  border-color: var(--gs-color-primary);
+  background: var(--gs-color-primary);
+  color: var(--gs-color-primary-contrast);
+}
+
+.gs-header-cta:hover {
+  background: color-mix(in oklab, var(--gs-color-primary) 90%, transparent);
+  box-shadow: none;
+}
+
+:is(.gs-header-link, .gs-header-cta) .gs-nav-external-mark {
+  display: none;
+}
+
+:is(.gs-header-link, .gs-header-cta)::after {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 1.5h5.5V7M8.5 1.5 1.5 8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (min-width: 50rem) {
+  html[data-gs-logo-placement="sidebar"] .gs-site-header .gs-theme-toggle {
+    position: absolute;
+    inset-inline-end: calc(100% + 1rem);
+    inset-block-start: calc((var(--gs-header-row-height) - 2.25rem) / 2);
+  }
+}
+
+.gs-sidebar-groups summary,
+.gs-sidebar-root {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.gs-sidebar-children :is(summary, .gs-sidebar-root),
+.gs-sidebar-list > a[aria-current="page"] {
+  font-weight: 400;
+}
+
+.gs-sidebar-groups > :is(details, section) > :is(summary, h2) {
+  min-height: 1.25rem;
+  margin-bottom: 0.375rem;
+  padding-inline-start: 1rem;
+  color: var(--gs-text);
+}
+
+.gs-sidebar-groups :is(details, section, .gs-sidebar-list, .gs-sidebar-rooted) {
+  border-inline-start-color: transparent;
+}
+
+.gs-sidebar-groups .gs-sidebar-list {
+  gap: 0;
+}
+
+.gs-sidebar-list > a:not([data-gs-method]) {
+  padding-inline-start: calc(1rem - 1px);
+}
+
+.gs-sidebar-list > a:not([aria-current="page"]),
+.gs-sidebar-root:not([aria-current="page"]),
+.gs-sidebar-groups details details > summary {
+  color: var(--gs-text-secondary);
+}
+
+.gs-sidebar-list > a:not([aria-current="page"]):hover,
+.gs-sidebar-root:not([aria-current="page"]):hover {
+  color: var(--gs-text);
+}
+
+.gs-sidebar-list > a[aria-current="page"] {
+  border-color: transparent;
+  background: transparent;
+}
+
+.gs-sidebar-list > a[aria-current="page"],
+.gs-sidebar-groups details details[data-gs-active-group] > summary,
+.gs-sidebar-groups details details[data-gs-active-group] > summary > .gs-nav-icon {
+  color: var(--gs-nav-active-text);
+}
+
+.gs-sidebar-list > a[aria-current="page"],
+.gs-sidebar-groups details details[data-gs-active-group] > summary {
+  text-shadow: -0.2px 0 0 currentColor, 0.2px 0 0 currentColor;
+}
+
+:is(.gs-sidebar-list > a, .gs-sidebar-groups summary, .gs-sidebar-groups h2, .gs-sidebar-root):not([aria-current="page"]) > .gs-nav-icon {
+  color: var(--gs-text-faint);
+}
+
+.gs-sidebar-groups summary::after {
+  width: 0.3125rem;
+  height: 0.3125rem;
+  margin-inline-start: 0.4rem;
+  border-width: 0;
+  border-inline-end-width: 1.5px;
+  border-block-end-width: 1.5px;
+  border-color: var(--gs-text-faint);
+}
+
+.gs-sidebar-groups details[data-gs-active-group] > summary::after {
+  border-color: currentColor;
+}
+
+.gs-sidebar-groups > details[open] > summary::after {
+  display: none;
+}
+
+.gs-sidebar-children > :is(details, .gs-sidebar-rooted) {
+  margin-inline-start: 1rem;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.gs-sidebar-children :is(summary, .gs-sidebar-root) {
+  min-height: 2rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--gs-border);
+}
+
+.gs-sidebar-children .gs-sidebar-list {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border: 0;
+}
+
+.gs-sidebar-children .gs-sidebar-list > a {
+  padding-inline-start: 1.75rem;
+  border-inline-start: 1px solid var(--gs-border);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.gs-sidebar-children :is(details[data-gs-active-group] > summary, .gs-sidebar-list > a[aria-current="page"]) {
+  border-inline-start-color: var(--gs-color-primary);
+}
