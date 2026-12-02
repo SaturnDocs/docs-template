@@ -58,6 +58,53 @@ html[data-gs-preset] {
   color: var(--gs-text);
 }
 
+@supports (anchor-name: --template-tab) {
+  .gs-tabs-row {
+    position: relative;
+  }
+
+  .gs-tabs-row > a {
+    position: relative;
+    z-index: 1;
+  }
+
+  .gs-tabs-row > a:hover,
+  .gs-tabs-row > a[aria-current="page"] {
+    background: transparent;
+  }
+
+  .gs-tabs-row > a:first-child,
+  .gs-tabs-row > a:is(:hover, :focus-visible) {
+    anchor-name: --template-tab;
+  }
+
+  .gs-tabs-row:not(:has(> a:is(:hover, :focus-visible))) > a[aria-current="page"] {
+    anchor-name: --template-tab;
+  }
+
+  .gs-tabs-row::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    position-anchor: --template-tab;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    border-radius: 6px;
+    background: var(--template-pill);
+    pointer-events: none;
+    transition: inset 340ms cubic-bezier(0.3, 0.8, 0.25, 1), opacity 220ms ease;
+  }
+
+  .gs-tabs-row:not(:has(> a:is([aria-current="page"], :hover, :focus-visible)))::before {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-tabs-row::before {
+    transition: opacity 120ms ease;
+  }
+}
+
 .gs-header-actions {
   gap: 0.5rem;
 }
@@ -255,6 +302,17 @@ html[data-gs-preset] {
 
 .gs-sidebar-list > a:not([data-gs-method]) {
   padding-inline-start: 0.5rem;
+}
+
+.gs-sidebar-list > a,
+.gs-sidebar-list > a > span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.gs-sidebar-list > a[data-gs-method]::after {
+  top: 0.9375rem;
 }
 
 .gs-sidebar-children :is(summary, .gs-sidebar-root) {
