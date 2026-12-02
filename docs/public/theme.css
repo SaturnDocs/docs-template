@@ -437,3 +437,28 @@ html:root .gs-tabs-row > a[aria-current="page"]::after {
     scroll-margin-top: calc(var(--gs-header-height-mobile) + var(--template-mobile-nav-height) + 2.75rem);
   }
 }
+
+html[data-gs-preset] {
+  --gs-page-max-width: 100vw;
+  --gs-sidebar-width: 19rem;
+  --gs-toc-width: 19rem;
+  --gs-content-width: 72.4rem;
+  --gs-content-measure: none;
+}
+
+@media (min-width: 72rem) {
+  html[data-gs-preset][data-gs-ai-open] {
+    --gs-toc-width: 0px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .gs-article:not(.gs-article-landing, .gs-article-api-reference) {
+    margin-inline-start: 0;
+    padding-inline: 4rem 2.4rem;
+  }
+
+  [data-gs-toc] {
+    padding-inline: 0.5rem 4rem;
+  }
+}
