@@ -151,6 +151,10 @@ html[data-gs-preset] {
     display: none;
   }
 
+  .gs-sidebar {
+    border-inline-end: var(--gs-header-border-width, 1px) solid var(--gs-header-border);
+  }
+
   .gs-sidebar-content {
     padding-block-start: 1.5rem;
   }
