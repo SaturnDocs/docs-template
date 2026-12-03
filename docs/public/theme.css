@@ -170,6 +170,24 @@ html[data-gs-preset] {
     --gs-header-row-height: 3.5625rem;
   }
 
+  html[data-gs-tabs]:not([data-gs-header-layout]) {
+    --gs-header-height: var(--gs-header-row-height);
+  }
+
+  html[data-gs-tabs]:not([data-gs-header-layout]) .gs-header-top {
+    grid-template-areas: "brand tabs actions";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: var(--gs-header-row-height);
+  }
+
+  html[data-gs-tabs]:not([data-gs-header-layout]) .gs-site-header::after {
+    display: none;
+  }
+
+  html[data-gs-tabs]:not([data-gs-header-layout]) .gs-header-tabs > .gs-tabs-row {
+    margin-inline-start: 0;
+  }
+
   .gs-header-actions > .gs-search-trigger {
     min-width: 10.5rem;
     height: 1.875rem;
