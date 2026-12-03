@@ -313,20 +313,30 @@ html[data-gs-preset] {
   text-transform: uppercase;
 }
 
-[data-gs-toc] nav {
-  position: relative;
+@property --gs-toc-fill-top {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --gs-toc-fill-bottom {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
 
 [data-gs-toc] nav ul {
   padding-inline-start: 1rem;
   border-inline-start: 0;
+  transition: --gs-toc-fill-top 0.25s ease-out, --gs-toc-fill-bottom 0.25s ease-out;
 }
 
 [data-gs-toc] nav li {
   position: relative;
 }
 
-[data-gs-toc] nav li::before {
+[data-gs-toc] nav li::before,
+[data-gs-toc] nav li > a::before {
   content: "";
   position: absolute;
   inset-block: 0;
@@ -335,35 +345,68 @@ html[data-gs-preset] {
   background: var(--gs-border);
 }
 
+[data-gs-toc] nav li > a::before {
+  --template-rail-top: 0px;
+  inset-inline-start: calc(-1rem - 0.5px);
+  width: 2px;
+  background: var(--gs-color-primary);
+  clip-path: inset(clamp(0px, var(--gs-toc-fill-top) - var(--gs-toc-item-top, 0px) - var(--template-rail-top), 100%) 0 clamp(0px, var(--gs-toc-item-top, 0px) + var(--template-rail-top) + 100% - var(--gs-toc-fill-bottom), 100%) 0);
+}
+
 [data-gs-toc] nav li.ps-3::before {
   inset-inline-start: -0.25rem;
 }
 
+[data-gs-toc] nav li.ps-3 > a::before {
+  inset-inline-start: calc(-0.25rem - 0.5px);
+}
+
 [data-gs-toc] nav li:not(.ps-3) + li.ps-3::before,
-[data-gs-toc] nav li.ps-3 + li:not(.ps-3)::before {
+[data-gs-toc] nav li.ps-3 + li:not(.ps-3)::before,
+[data-gs-toc] nav li:not(.ps-3) + li.ps-3 > a::before,
+[data-gs-toc] nav li.ps-3 + li:not(.ps-3) > a::before {
+  --template-rail-top: 0.75rem;
   inset-block-start: 0.75rem;
 }
 
+[data-gs-toc] nav a[aria-current="true"]::after {
+  content: none;
+}
+
 [data-gs-toc] nav li:not(.ps-3) + li.ps-3::after,
-[data-gs-toc] nav li.ps-3 + li:not(.ps-3)::after {
+[data-gs-toc] nav li.ps-3 + li:not(.ps-3)::after,
+[data-gs-toc] nav li:not(.ps-3) + li.ps-3 > a::after,
+[data-gs-toc] nav li.ps-3 + li:not(.ps-3) > a::after {
+  --template-joint: var(--gs-border);
+  --template-joint-width: 0.6px;
   content: "";
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: -1rem;
   width: calc(0.75rem + 1px);
   height: 0.75rem;
+  background: linear-gradient(var(--template-joint-direction), transparent calc(50% - var(--template-joint-width)), var(--template-joint) calc(50% - var(--template-joint-width)), var(--template-joint) calc(50% + var(--template-joint-width)), transparent calc(50% + var(--template-joint-width)));
 }
 
-[data-gs-toc] nav li:not(.ps-3) + li.ps-3::after {
-  background: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--gs-border) calc(50% - 0.6px), var(--gs-border) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+[data-gs-toc] nav li:not(.ps-3) + li.ps-3 {
+  --template-joint-direction: to top right;
 }
 
-[data-gs-toc] nav li.ps-3 + li:not(.ps-3)::after {
-  background: linear-gradient(to bottom right, transparent calc(50% - 0.6px), var(--gs-border) calc(50% - 0.6px), var(--gs-border) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+[data-gs-toc] nav li.ps-3 + li:not(.ps-3) {
+  --template-joint-direction: to bottom right;
+}
+
+[data-gs-toc] nav li:not(.ps-3) + li.ps-3 > a::after,
+[data-gs-toc] nav li.ps-3 + li:not(.ps-3) > a::after {
+  --template-joint: var(--gs-color-primary);
+  --template-joint-width: 1px;
+  clip-path: inset(clamp(0px, var(--gs-toc-fill-top) - var(--gs-toc-item-top, 0px), 100%) 0 clamp(0px, var(--gs-toc-item-top, 0px) + 100% - var(--gs-toc-fill-bottom), 100%) 0);
 }
 
 [data-gs-toc] nav a {
+  position: static;
   color: var(--gs-text-muted);
+  transition: color 0.15s ease-out;
 }
 
 [data-gs-toc] nav li.ps-3 a {
@@ -375,31 +418,13 @@ html[data-gs-preset] {
   color: var(--gs-text);
 }
 
-@supports (anchor-name: --template-toc) {
-  [data-gs-toc] nav a[aria-current="true"] {
-    anchor-name: --template-toc-current;
-  }
-
-  [data-gs-toc] nav a[aria-current="true"]::after {
-    display: none;
-  }
-
-  [data-gs-toc] nav::after {
-    content: "";
-    position: absolute;
-    position-anchor: --template-toc-current;
-    inset-block-start: calc(anchor(top) + 5px);
-    inset-block-end: calc(anchor(bottom) + 5px);
-    inset-inline-start: calc(anchor(left) - 1rem - 0.5px);
-    width: 2px;
-    border-radius: 1px;
-    background: var(--gs-color-primary);
-    transition: inset-block-start 0.3s ease, inset-block-end 0.3s ease, inset-inline-start 0.3s ease;
-  }
+[data-gs-toc] nav a[data-gs-toc-visible] {
+  color: var(--gs-color-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-gs-toc] nav::after {
+  [data-gs-toc] nav ul,
+  [data-gs-toc] nav a {
     transition: none;
   }
 }
