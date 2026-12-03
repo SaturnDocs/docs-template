@@ -4,7 +4,7 @@ This directory is the source of a SaturnDocs site. SaturnDocs builds and publish
 
 ## Layout
 
-- `docs.json`: site settings and navigation.
+- `docs.json`: site settings and navigation. Give every navigation group and page an icon: add `"icon"` to each group, and list each page as `{ "page": "quickstart", "icon": "zap" }`. Use a Lucide icon name.
 - `pages/`: one `.md` or `.mdx` file per page. Each page needs a `title` in its frontmatter.
 - `public/`: images and other files, served from the site root.
 - `openapi/`: OpenAPI specifications.
