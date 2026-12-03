@@ -511,6 +511,10 @@ html[data-gs-preset] {
     padding-top: calc(var(--template-mobile-nav-height) + 2.625rem);
   }
 
+  .gs-article-composer[data-gs-ai-bar]:not([hidden]) {
+    margin-inline: 0;
+  }
+
   .gs-page-header {
     display: flex;
     flex-direction: column;
