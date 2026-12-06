@@ -8,9 +8,6 @@
   "ai": {
     "triggerPlacement": "floating"
   },
-  "footer": {
-    "attribution": "logo"
-  },
   "navigation": {
     "groups": [
       {
@@ -57,5 +54,8 @@
         500
       ]
     }
+  },
+  "footer": {
+    "attribution": "logo"
   }
 }
