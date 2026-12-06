@@ -5,15 +5,28 @@
   "colors": {
     "primary": "#4F46E5"
   },
+  "ai": {
+    "triggerPlacement": "floating"
+  },
   "navigation": {
     "groups": [
       {
         "group": "Getting started",
         "pages": [
-          "index",
-          "quickstart",
-          "concepts"
-        ]
+          {
+            "page": "index",
+            "icon": "house"
+          },
+          {
+            "page": "quickstart",
+            "icon": "zap"
+          },
+          {
+            "page": "concepts",
+            "icon": "book-open"
+          }
+        ],
+        "icon": "rocket"
       }
     ]
   },
@@ -41,5 +54,8 @@
         500
       ]
     }
+  },
+  "footer": {
+    "attribution": "logo"
   }
 }
