@@ -1,6 +1,7 @@
 # Edit this site
 
 The site lives in `docs/`. Read `docs/AGENTS.md` before editing the site.
+The site designs live in `designs/`. Read `designs/README.md` before you change the look of the site.
 
 Replace every placeholder with real content about the product.
 Use the product's own code and documentation as your sources.

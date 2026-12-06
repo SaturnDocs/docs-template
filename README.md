@@ -3,6 +3,16 @@
 Use this template to start a SaturnDocs site with an introduction, a quickstart, and a glossary.
 Replace the product name in `docs/docs.json` and the placeholder text in `docs/pages/`.
 
+## Choose a design
+
+The site starts on the modern design. The classic design is also available. To switch, run this command from the repository root:
+
+```sh
+node designs/apply.mjs classic
+```
+
+`designs/README.md` describes both designs.
+
 ## Create the repository on GitHub
 
 Choose **Use this template**, then **Create a new repository**. Name your repository and create it.
