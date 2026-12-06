@@ -498,6 +498,10 @@ html[data-gs-preset] {
     height: 1rem;
   }
 
+  html[data-gs-design-switcher] .gs-mobile-menu-trigger {
+    translate: none;
+  }
+
   .gs-page-eyebrow {
     position: fixed;
     z-index: 33;
