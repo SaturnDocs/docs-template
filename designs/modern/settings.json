@@ -1,8 +1,11 @@
 {
+  "theme": {
+    "base": "modern"
+  },
   "ai": {
-    "triggerPlacement": "floating"
+    "triggerPlacement": null
   },
   "footer": {
-    "attribution": "logo"
+    "attribution": null
   }
 }

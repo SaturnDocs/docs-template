@@ -1,6 +1,9 @@
 {
+  "theme": {
+    "base": "classic"
+  },
   "ai": {
-    "triggerPlacement": "header"
+    "triggerPlacement": null
   },
   "footer": {
     "attribution": null
