@@ -12,6 +12,15 @@ This directory is the source of a SaturnDocs site. SaturnDocs builds and publish
 
 Any other file in this directory stops the publish. This file and `CLAUDE.md` are the exceptions: SaturnDocs accepts them and never publishes them.
 
+## Styling
+
+Follow the [styling guide](https://docs.saturndocs.com/theming). Start with the base, settings, and tokens in `docs.json`.
+If you need CSS, read the [public styling contract](https://docs.saturndocs.com/reference/styling-contract) before choosing a name.
+Use its `.saturn-*` classes, `--saturn-*` properties, or `data-saturn-*` attributes in `public/theme.css`.
+Keep rules outside `@layer` to override normal renderer styles without `!important`. Avoid internal `sdinternal-*` names.
+Read the [styling changelog](https://docs.saturndocs.com/reference/styling-changelog) when updating an existing theme.
+Run the check below from this directory before pushing.
+
 ## Before every commit
 
 The SaturnDocs CLI needs a login for every command. If `npx saturndocs auth status --json` reports no login, run `npx saturndocs login --no-wait --json`, give the person the link and the code, then run `npx saturndocs login --resume --json`.
