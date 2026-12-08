@@ -7,7 +7,7 @@ This directory is the source of a SaturnDocs site. SaturnDocs builds and publish
 - `docs.json`: site settings and navigation. Give every navigation group and page an icon: add `"icon"` to each group, and list each page as `{ "page": "quickstart", "icon": "zap" }`. Use a Lucide icon name.
 - `pages/`: one `.md` or `.mdx` file per page. Each page needs a `title` in its frontmatter.
 - `public/`: images and other files, served from the site root.
-- `public/theme.css`: the stylesheet of the site design. Read `../designs/README.md` before you change the design.
+- `public/theme.css`: optional CSS to customize the renderer base. Read `../designs/README.md` before you change the design.
 - `openapi/`: OpenAPI specifications.
 
 Any other file in this directory stops the publish. This file and `CLAUDE.md` are the exceptions: SaturnDocs accepts them and never publishes them.
