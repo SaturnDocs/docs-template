@@ -1,0 +1,37 @@
+{
+  "theme": {
+    "base": "phoebe"
+  },
+  "background": "linear-wash",
+  "fonts": {
+    "body": {
+      "family": "Instrument Sans",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    },
+    "heading": {
+      "family": "Bricolage Grotesque",
+      "weights": [
+        500,
+        600,
+        700
+      ]
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  },
+  "ai": {
+    "triggerPlacement": null
+  },
+  "footer": {
+    "attribution": null
+  }
+}

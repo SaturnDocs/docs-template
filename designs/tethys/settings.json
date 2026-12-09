@@ -3,6 +3,31 @@
     "base": "tethys"
   },
   "background": "none",
+  "fonts": {
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    },
+    "heading": {
+      "family": "Inter",
+      "weights": [
+        500,
+        600,
+        700
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  },
   "ai": {
     "triggerPlacement": null
   },
