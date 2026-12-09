@@ -1,0 +1,12 @@
+{
+  "theme": {
+    "base": "tethys"
+  },
+  "background": "none",
+  "ai": {
+    "triggerPlacement": null
+  },
+  "footer": {
+    "attribution": null
+  }
+}
