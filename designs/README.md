@@ -2,12 +2,12 @@
 
 The template starts with the Modern renderer base. Select a base with `theme.base` in `docs/docs.json`.
 
-| Base | Layout | Default Ask AI button | Default SaturnDocs credit |
-| --- | --- | --- | --- |
-| `modern` | Full-width page with sidebar and table of contents at the window edges. Header tabs have pill-shaped backgrounds. | Floating | Logo below the article |
-| `classic` | Centered page with the standard sidebar and table of contents. | Header | Sidebar |
+| Base | Layout | Default Ask AI button |
+| --- | --- | --- |
+| `modern` | Full-width page with sidebar and table of contents at the window edges. Header tabs have pill-shaped backgrounds. | Floating |
+| `classic` | Centered page with the standard sidebar and table of contents. | Header |
 
-Both bases use your colors, fonts, logo, and dark mode settings. Give each navigation group and page an icon in `docs/docs.json`.
+Both bases use your colors, fonts, logo, and dark mode settings. Both show the SaturnDocs logo credit below the article. Set `footer.attribution` to `text` or `off` to change it. Give each navigation group and page an icon in `docs/docs.json`.
 
 ## Switch bases
 
