@@ -1,12 +1,14 @@
 # Site designs
 
-The template starts with the Modern renderer base. Select a base with `theme.base` in `docs/docs.json`.
+The template starts with the Rhea renderer base. Select a base with `theme.base` in `docs/docs.json`. The bases have the names of moons of Saturn.
 
 | Base | Layout | Default Ask AI button |
 | --- | --- | --- |
-| `modern` | Full-width page with sidebar and table of contents at the window edges. Header tabs have pill-shaped backgrounds. | Floating |
-| `classic` | Centered page with the standard sidebar and table of contents. | Header |
-| `tethys` | Full-width page with sidebar guide lines, framed code blocks, and a line beside the table of contents. Its grays take a trace of your primary color. | Header |
+| `rhea` | Full-width page with a header that spans the window. A slash follows the logo, header tabs have pill-shaped backgrounds, and the current sidebar page has a filled row. | Floating |
+| `phoebe` | Centered page with the standard sidebar and table of contents. | Header |
+| `tethys` | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. Its grays take a trace of your primary color. | Header |
+
+`rhea` replaces the former `modern` base, and `phoebe` replaces the former `classic` base. The former names still work.
 
 Each base uses your colors, fonts, logo, and dark mode settings. Each shows the SaturnDocs logo credit below the article. Set `footer.attribution` to `text` or `off` to change it. Give each navigation group and page an icon in `docs/docs.json`.
 
@@ -15,12 +17,12 @@ Each base uses your colors, fonts, logo, and dark mode settings. Each shows the 
 Run the command from the repository root.
 
 ```sh
-node designs/apply.mjs classic
+node designs/apply.mjs phoebe
 ```
 
-Use `modern` to switch back. To apply a base to another docs folder, pass its path after the base name.
+Use `rhea` to switch back. To apply a base to another docs folder, pass its path after the base name.
 
-Each kit's `settings.json` selects the base and clears the previous assistant placement and attribution. The `tethys` kit also sets `background` to `none` for a flat page. Set `background` again after you switch to another base. A `null` value removes a setting. Set `ai.triggerPlacement` or `footer.attribution` after switching to override the base defaults.
+Each kit's `settings.json` selects the base, the fonts, and the page background. It also clears the previous assistant placement and attribution. Set your own fonts and `background` again after you switch. A `null` value removes a setting. Set `ai.triggerPlacement` or `footer.attribution` after switching to override the base defaults.
 
 The renderer supplies the base CSS. Add your own rules to `docs/public/theme.css`. The switch script removes unchanged stylesheets from earlier Modern kits. It stops if the stylesheet contains custom edits. To keep your stylesheet, edit `theme.base` directly. Use `--force` with the script only to remove the stylesheet and apply the kit settings.
 

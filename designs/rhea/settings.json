@@ -1,0 +1,36 @@
+{
+  "theme": {
+    "base": "rhea"
+  },
+  "background": "none",
+  "fonts": {
+    "body": {
+      "family": "Geist",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    },
+    "heading": {
+      "family": "Manrope",
+      "weights": [
+        600,
+        700
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  },
+  "ai": {
+    "triggerPlacement": null
+  },
+  "footer": {
+    "attribution": null
+  }
+}

@@ -7,7 +7,9 @@ const designsDir = dirname(fileURLToPath(import.meta.url));
 const designs = readdirSync(designsDir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
 const args = process.argv.slice(2);
 const force = args.includes("--force");
-const [name, docsDir = join(designsDir, "..", "docs")] = args.filter((arg) => arg !== "--force");
+const renamed = { modern: "rhea", classic: "phoebe" };
+const [requested, docsDir = join(designsDir, "..", "docs")] = args.filter((arg) => arg !== "--force");
+const name = renamed[requested] ?? requested;
 
 if (!designs.includes(name)) {
   console.error(`Usage: node designs/apply.mjs <${designs.join("|")}> [docs-dir] [--force]`);

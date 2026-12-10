@@ -1,7 +1,7 @@
 {
   "name": "Your Product",
   "description": "Documentation for Your Product.",
-  "background": "linear-wash",
+  "background": "none",
   "colors": {
     "primary": "#4F46E5"
   },
@@ -29,7 +29,7 @@
   },
   "fonts": {
     "body": {
-      "family": "Instrument Sans",
+      "family": "Geist",
       "weights": [
         400,
         500,
@@ -37,15 +37,14 @@
       ]
     },
     "heading": {
-      "family": "Bricolage Grotesque",
+      "family": "Manrope",
       "weights": [
-        500,
         600,
         700
       ]
     },
     "mono": {
-      "family": "IBM Plex Mono",
+      "family": "JetBrains Mono",
       "weights": [
         400,
         500
@@ -53,6 +52,6 @@
     }
   },
   "theme": {
-    "base": "modern"
+    "base": "rhea"
   }
 }
