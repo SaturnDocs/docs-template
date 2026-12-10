@@ -9,6 +9,8 @@ This directory is the source of a SaturnDocs site. SaturnDocs builds and publish
 - `public/`: images and other files, served from the site root.
 - `public/theme.css`: optional CSS to customize the renderer base. Read `../designs/README.md` before you change the design.
 - `openapi/`: OpenAPI specifications.
+- `components/`: optional React components that pages call by file name.
+- `skills/<name>/SKILL.md`: optional agent skills.
 
 Any other file in this directory stops the publish. This file and `CLAUDE.md` are the exceptions: SaturnDocs accepts them and never publishes them.
 
