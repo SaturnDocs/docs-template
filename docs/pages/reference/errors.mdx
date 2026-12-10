@@ -1,0 +1,37 @@
+---
+title: Errors
+description: The status codes and the error body that the sample Tasks API returns.
+---
+
+The Tasks API uses HTTP status codes. A `2xx` code means that the request succeeded. A `4xx` code means that the request has a problem that you can fix. A `5xx` code means that the API has a problem.
+
+## The error body
+
+Each error response has an `error` object with a `code` and a `message`.
+
+```json title="404 Not Found"
+{
+  "error": {
+    "code": "not_found",
+    "message": "No task has the ID tsk_51mq7."
+  }
+}
+```
+
+<ResponseField name="error.code" type="string" required>
+  A stable code for the error. Use it in your code. It does not change.
+</ResponseField>
+
+<ResponseField name="error.message" type="string" required>
+  A description of the error for people. It can change.
+</ResponseField>
+
+## Status codes
+
+| Status | Code | Meaning |
+| --- | --- | --- |
+| `400` | `invalid_request` | A field is missing or has a value that is not valid. |
+| `401` | `unauthorized` | The API key is missing or not valid. |
+| `404` | `not_found` | No project or task has this ID. |
+| `429` | `rate_limited` | You sent too many requests. Wait, then send the request again. |
+| `500` | `internal_error` | The API failed. Send the request again later. |

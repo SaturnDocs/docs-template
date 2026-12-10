@@ -1,0 +1,425 @@
+openapi: 3.1.0
+info:
+  title: Sample Tasks API
+  version: "1.2.0"
+  description: >-
+    A sample API that shows how SaturnDocs renders an OpenAPI specification.
+    The API does not exist. Replace this file with the specification of your own API.
+servers:
+  - url: https://api.example.com/v1
+    description: Production
+security:
+  - bearerAuth: []
+tags:
+  - name: Projects
+    description: A project holds a list of tasks.
+  - name: Tasks
+    description: A task is one item of work in a project.
+paths:
+  /projects:
+    get:
+      tags: [Projects]
+      operationId: listProjects
+      summary: List projects
+      description: Returns the projects in your workspace, newest first.
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: A page of projects.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, next_cursor]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Project"
+                  next_cursor:
+                    type: [string, "null"]
+                    description: The cursor for the next page. `null` on the last page.
+              example:
+                data:
+                  - id: prj_8f2k1
+                    name: Website launch
+                    description: Tasks for the new marketing site.
+                    task_count: 12
+                    created_at: "2026-11-02T15:04:05Z"
+                next_cursor: null
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [Projects]
+      operationId: createProject
+      summary: Create a project
+      description: Creates an empty project.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                  maxLength: 80
+                  description: The name of the project.
+                description:
+                  type: string
+                  maxLength: 500
+                  description: A short description of the project.
+            example:
+              name: Website launch
+              description: Tasks for the new marketing site.
+      responses:
+        "201":
+          description: The new project.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+              example:
+                id: prj_8f2k1
+                name: Website launch
+                description: Tasks for the new marketing site.
+                task_count: 0
+                created_at: "2026-11-02T15:04:05Z"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /projects/{project_id}:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [Projects]
+      operationId: getProject
+      summary: Get a project
+      description: Returns one project.
+      responses:
+        "200":
+          description: The project.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /projects/{project_id}/tasks:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [Tasks]
+      operationId: listTasks
+      summary: List tasks
+      description: Returns the tasks in a project, in order of their due date.
+      parameters:
+        - name: status
+          in: query
+          description: Returns only the tasks with this status.
+          schema:
+            $ref: "#/components/schemas/TaskStatus"
+        - name: assignee
+          in: query
+          description: Returns only the tasks assigned to this user ID.
+          schema:
+            type: string
+            example: usr_3k9d2
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: A page of tasks.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, next_cursor]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Task"
+                  next_cursor:
+                    type: [string, "null"]
+                    description: The cursor for the next page. `null` on the last page.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [Tasks]
+      operationId: createTask
+      summary: Create a task
+      description: Adds a task to a project. A new task has the status `open`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskInput"
+            example:
+              title: Write the launch announcement
+              assignee: usr_3k9d2
+              due_date: "2026-12-15"
+              priority: high
+              labels: [marketing]
+      responses:
+        "201":
+          description: The new task.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /tasks/{task_id}:
+    parameters:
+      - $ref: "#/components/parameters/TaskId"
+    get:
+      tags: [Tasks]
+      operationId: getTask
+      summary: Get a task
+      description: Returns one task.
+      responses:
+        "200":
+          description: The task.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Tasks]
+      operationId: updateTask
+      summary: Update a task
+      description: Changes the fields that you send. The other fields keep their values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/TaskInput"
+                - type: object
+                  properties:
+                    status:
+                      $ref: "#/components/schemas/TaskStatus"
+            example:
+              status: done
+      responses:
+        "200":
+          description: The updated task.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Tasks]
+      operationId: deleteTask
+      summary: Delete a task
+      description: Deletes a task. You cannot restore a deleted task.
+      responses:
+        "204":
+          description: The task is deleted.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Send your API key as a bearer token.
+  parameters:
+    ProjectId:
+      name: project_id
+      in: path
+      required: true
+      description: The ID of the project.
+      schema:
+        type: string
+        example: prj_8f2k1
+    TaskId:
+      name: task_id
+      in: path
+      required: true
+      description: The ID of the task.
+      schema:
+        type: string
+        example: tsk_51mq7
+    Limit:
+      name: limit
+      in: query
+      description: The maximum number of items to return.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Cursor:
+      name: cursor
+      in: query
+      description: The `next_cursor` value from the previous page.
+      schema:
+        type: string
+  schemas:
+    Project:
+      type: object
+      required: [id, name, task_count, created_at]
+      properties:
+        id:
+          type: string
+          description: The ID of the project.
+          example: prj_8f2k1
+        name:
+          type: string
+          description: The name of the project.
+          example: Website launch
+        description:
+          type: string
+          description: A short description of the project.
+        task_count:
+          type: integer
+          description: The number of tasks in the project.
+          example: 12
+        created_at:
+          type: string
+          format: date-time
+          description: When the project was created, in UTC.
+    TaskStatus:
+      type: string
+      enum: [open, in_progress, done]
+      description: The status of the task.
+    TaskInput:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 200
+          description: The title of the task. Required when you create a task.
+        assignee:
+          type: [string, "null"]
+          description: The user ID of the person who does the task.
+        due_date:
+          type: [string, "null"]
+          format: date
+          description: The date when the task is due.
+        priority:
+          type: string
+          enum: [low, normal, high]
+          default: normal
+          description: The priority of the task.
+        labels:
+          type: array
+          maxItems: 10
+          items:
+            type: string
+          description: Labels that group related tasks.
+    Task:
+      type: object
+      required: [id, project_id, title, status, priority, labels, created_at]
+      properties:
+        id:
+          type: string
+          description: The ID of the task.
+          example: tsk_51mq7
+        project_id:
+          type: string
+          description: The ID of the project that holds the task.
+          example: prj_8f2k1
+        title:
+          type: string
+          description: The title of the task.
+          example: Write the launch announcement
+        status:
+          $ref: "#/components/schemas/TaskStatus"
+        assignee:
+          type: [string, "null"]
+          description: The user ID of the person who does the task.
+          example: usr_3k9d2
+        due_date:
+          type: [string, "null"]
+          format: date
+          description: The date when the task is due.
+          example: "2026-12-15"
+        priority:
+          type: string
+          enum: [low, normal, high]
+          description: The priority of the task.
+        labels:
+          type: array
+          items:
+            type: string
+          description: Labels that group related tasks.
+        created_at:
+          type: string
+          format: date-time
+          description: When the task was created, in UTC.
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              description: A stable code for the error.
+              example: not_found
+            message:
+              type: string
+              description: A description of the error for people.
+              example: No task has the ID tsk_51mq7.
+  responses:
+    BadRequest:
+      description: The request is not valid.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error:
+              code: invalid_request
+              message: title must be 200 characters or fewer.
+    Unauthorized:
+      description: The API key is missing or not valid.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error:
+              code: unauthorized
+              message: Send a valid API key in the Authorization header.
+    NotFound:
+      description: No resource has this ID.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error:
+              code: not_found
+              message: No task has the ID tsk_51mq7.

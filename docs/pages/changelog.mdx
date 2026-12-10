@@ -1,0 +1,49 @@
+---
+title: Changelog
+description: Sample release notes for the sample Tasks API, newest first.
+---
+
+<Tip title="Write your own changelog">
+  This page is a sample. Replace the entries with the changes to your product. Give each release a heading with its date, newest first. Under the heading, list the changes in the groups **Added**, **Changed**, and **Fixed**. Each heading gets a link in "On this page", so readers can link to one release.
+</Tip>
+
+## December 1, 2026
+
+Tasks API 1.2.0.
+
+**Added**
+
+- [List tasks](/api-reference/get-projects-project-id-tasks) accepts an `assignee` filter. It returns only the tasks assigned to one user.
+- A task has `labels`, a list of up to 10 labels.
+
+**Fixed**
+
+- [Update a task](/api-reference/patch-tasks-task-id) keeps the `due_date` when the request does not send it. Before, the update cleared the date.
+
+## November 10, 2026
+
+Tasks API 1.1.0.
+
+**Added**
+
+- A task has a `priority`: `low`, `normal`, or `high`. The default is `normal`.
+
+**Changed**
+
+- [List projects](/api-reference/get-projects) returns at most 100 items per page. Before, the maximum was 500.
+
+## October 20, 2026
+
+Tasks API 1.0.1.
+
+**Fixed**
+
+- A `401` response has the same `error` body as the other errors. Before, it had an empty body.
+
+## September 29, 2026
+
+Tasks API 1.0.0.
+
+**Added**
+
+- The first release, with [projects](/api-reference/get-projects) and [tasks](/api-reference/get-projects-project-id-tasks). Read the [API introduction](/reference/introduction) to send your first request.

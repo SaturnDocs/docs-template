@@ -1,0 +1,53 @@
+---
+title: API introduction
+description: The base URL, authentication, and pagination of the sample Tasks API.
+---
+
+<Note title="This API is a sample">
+  The Tasks API does not exist. This tab shows how SaturnDocs renders an API reference. Replace `docs/openapi/openapi.yaml` with the specification of your own API. Read [Add an API reference](/api-reference) for the steps.
+</Note>
+
+The Tasks API manages projects and the tasks in them. It accepts JSON request bodies and returns JSON responses.
+
+## Base URL
+
+Send each request to this base URL:
+
+```text
+https://api.example.com/v1
+```
+
+## Authentication
+
+Send your API key as a bearer token in the `Authorization` header of each request.
+
+```bash title="List your projects"
+curl https://api.example.com/v1/projects \
+  -H "Authorization: Bearer $TASKS_API_KEY"
+```
+
+A request without a valid key gets a `401` response. Read [Errors](/reference/errors) for the response body.
+
+## Pagination
+
+A list operation returns at most `limit` items, 20 by default and 100 at most. The response has a `next_cursor` field. To get the next page, send the same request with `cursor` set to that value. On the last page, `next_cursor` is `null`.
+
+```json title="A page of projects"
+{
+  "data": [
+    { "id": "prj_8f2k1", "name": "Website launch", "task_count": 12 }
+  ],
+  "next_cursor": null
+}
+```
+
+## Operations
+
+<Columns cols={2}>
+  <Card title="Projects" icon="folder" href="/api-reference/get-projects">
+    List, create, and get projects.
+  </Card>
+  <Card title="Tasks" icon="list-checks" href="/api-reference/get-projects-project-id-tasks">
+    List, create, get, update, and delete tasks.
+  </Card>
+</Columns>
