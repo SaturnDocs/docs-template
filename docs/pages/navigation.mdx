@@ -17,7 +17,7 @@ The `navigation` object in `docs/docs.json` sets the sidebar. It also sets the o
 
 ## Groups
 
-A group has a name, an icon, and a list of pages. The order of the list is the order in the sidebar. This excerpt is the first group of this site:
+A group has a name, an icon, and a list of pages. The order of the list is the order in the sidebar. This excerpt shows a site with one sidebar and one group:
 
 ```json title="docs/docs.json (excerpt)"
 {
@@ -88,7 +88,9 @@ Add `root` to a group to make its heading a link to a page. Do not list the root
 
 ## Tabs
 
-Use `tabs` to split the site into areas. Each tab has a `tab` name, an optional `icon`, and its own `groups`. On wide screens, the tabs show in a second row of the header.
+Use `tabs` to split the site into areas. Each tab has a `tab` name, an optional `icon`, and its own `groups`. On wide screens, the tabs show in the header. On small screens, a tab menu shows at the top of the navigation menu.
+
+This site has 3 tabs: **Guides**, **API reference**, and **Changelog**. This excerpt shows the first group of each tab:
 
 ```json title="docs/docs.json (excerpt)"
 {
@@ -98,14 +100,22 @@ Use `tabs` to split the site into areas. Each tab has a `tab` name, an optional 
         "tab": "Guides",
         "icon": "book-open",
         "groups": [
-          { "group": "Get started", "icon": "rocket", "pages": ["index", "quickstart"] }
+          { "group": "Get started", "icon": "rocket", "pages": [{ "page": "index", "icon": "house" }] }
         ]
       },
       {
-        "tab": "Reference",
-        "icon": "library",
+        "tab": "API reference",
+        "icon": "braces",
         "groups": [
-          { "group": "Configuration", "icon": "settings", "pages": ["reference/config"] }
+          { "group": "Using the API", "icon": "book-open", "pages": [{ "page": "reference/introduction", "icon": "book-open" }] },
+          { "group": "Endpoints", "icon": "braces", "openapi": "openapi/openapi.yaml", "pages": [] }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "history",
+        "groups": [
+          { "group": "Release notes", "icon": "megaphone", "pages": [{ "page": "changelog", "icon": "history" }] }
         ]
       }
     ]

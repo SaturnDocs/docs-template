@@ -1,11 +1,13 @@
 # Documentation site template
 
 Use this template to start a SaturnDocs site.
-The site starts as a starter kit of 11 pages in `docs/pages/`.
-The pages show how to write, check, design, and publish docs on SaturnDocs.
-Each page also uses the components that it describes.
+The site starts as a starter kit of 14 pages in `docs/pages/`, in 3 tabs.
+The **Guides** tab shows how to write, check, design, and publish docs on SaturnDocs.
+Each guide also uses the components that it describes.
+The **API reference** tab shows a sample API from `docs/openapi/openapi.yaml`, and the **Changelog** tab shows sample release notes.
 
 Read the starter kit, then replace its pages with pages about your product.
+Replace the sample specification with your own, or delete it.
 Set `name` and `description` in `docs/docs.json` for your product.
 
 ## Choose a design

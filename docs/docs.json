@@ -6,72 +6,120 @@
     "primary": "#4F46E5"
   },
   "navigation": {
-    "groups": [
+    "tabs": [
       {
-        "group": "Get started",
-        "icon": "rocket",
-        "pages": [
+        "tab": "Guides",
+        "icon": "book-open",
+        "groups": [
           {
-            "page": "index",
-            "icon": "house"
+            "group": "Get started",
+            "icon": "rocket",
+            "pages": [
+              {
+                "page": "index",
+                "icon": "house"
+              },
+              {
+                "page": "quickstart",
+                "icon": "zap"
+              },
+              {
+                "page": "development",
+                "icon": "terminal"
+              }
+            ]
           },
           {
-            "page": "quickstart",
-            "icon": "zap"
+            "group": "Write content",
+            "icon": "pen-line",
+            "pages": [
+              {
+                "page": "write-pages",
+                "icon": "file-text"
+              },
+              {
+                "page": "components",
+                "icon": "blocks"
+              },
+              {
+                "page": "code-blocks",
+                "icon": "code"
+              }
+            ]
           },
           {
-            "page": "development",
-            "icon": "terminal"
+            "group": "Configure the site",
+            "icon": "settings",
+            "pages": [
+              {
+                "page": "navigation",
+                "icon": "list-tree"
+              },
+              {
+                "page": "design",
+                "icon": "palette"
+              },
+              {
+                "page": "api-reference",
+                "icon": "braces"
+              }
+            ]
+          },
+          {
+            "group": "AI and agents",
+            "icon": "bot",
+            "pages": [
+              {
+                "page": "assistant",
+                "icon": "message-circle"
+              },
+              {
+                "page": "agents",
+                "icon": "plug"
+              }
+            ]
           }
         ]
       },
       {
-        "group": "Write content",
-        "icon": "pen-line",
-        "pages": [
+        "tab": "API reference",
+        "icon": "braces",
+        "groups": [
           {
-            "page": "write-pages",
-            "icon": "file-text"
+            "group": "Using the API",
+            "icon": "book-open",
+            "pages": [
+              {
+                "page": "reference/introduction",
+                "icon": "book-open"
+              },
+              {
+                "page": "reference/errors",
+                "icon": "triangle-alert"
+              }
+            ]
           },
           {
-            "page": "components",
-            "icon": "blocks"
-          },
-          {
-            "page": "code-blocks",
-            "icon": "code"
+            "group": "Endpoints",
+            "icon": "braces",
+            "openapi": "openapi/openapi.yaml",
+            "pages": []
           }
         ]
       },
       {
-        "group": "Configure the site",
-        "icon": "settings",
-        "pages": [
+        "tab": "Changelog",
+        "icon": "history",
+        "groups": [
           {
-            "page": "navigation",
-            "icon": "list-tree"
-          },
-          {
-            "page": "design",
-            "icon": "palette"
-          },
-          {
-            "page": "api-reference",
-            "icon": "braces"
-          }
-        ]
-      },
-      {
-        "group": "AI and agents",
-        "icon": "bot",
-        "pages": [
-          {
-            "page": "assistant",
-            "icon": "message-circle"
-          },
-          {
-            "page": "agents",
-            "icon": "plug"
+            "group": "Release notes",
+            "icon": "megaphone",
+            "pages": [
+              {
+                "page": "changelog",
+                "icon": "history"
+              }
+            ]
           }
         ]
       }

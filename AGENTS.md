@@ -9,7 +9,7 @@ Then replace them with real content about the product:
 
 1. Set `name` and `description` in `docs/docs.json` for the product.
 2. Write pages about the product in `docs/pages/`.
-3. Delete each starter page that you do not reuse.
+3. Delete each starter page that you do not reuse. Replace the sample specification in `docs/openapi/openapi.yaml` with the product's own specification, or delete it.
 4. Replace the navigation in `docs/docs.json` with the new pages.
 
 Use the product's own code and documentation as your sources.
