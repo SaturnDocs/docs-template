@@ -1,0 +1,31 @@
+{
+  "theme": {
+    "base": "mimas"
+  },
+  "background": "none",
+  "fonts": {
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    },
+    "heading": {
+      "family": "Inter",
+      "weights": [
+        500,
+        600,
+        700
+      ]
+    },
+    "mono": null
+  },
+  "ai": {
+    "triggerPlacement": null
+  },
+  "footer": {
+    "attribution": null
+  }
+}
