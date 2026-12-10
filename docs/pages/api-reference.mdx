@@ -1,0 +1,107 @@
+---
+title: API reference
+description: Generate API reference pages from an OpenAPI specification, or write an endpoint page by hand.
+---
+
+SaturnDocs builds API reference pages from an OpenAPI specification. Each operation in the specification becomes a page. You can also write an endpoint page by hand.
+
+## Add an OpenAPI specification
+
+<Steps>
+  <Step title="Add the specification file">
+    Put the file in `docs/openapi/`, such as `docs/openapi/openapi.yaml`. SaturnDocs accepts `.json`, `.yaml`, and `.yml` files.
+  </Step>
+  <Step title="Add an OpenAPI group">
+    Add a group with an `openapi` key to `docs/docs.json`. The path is relative to the `docs/` folder.
+
+    ```json title="docs/docs.json (excerpt)"
+    {
+      "group": "API reference",
+      "icon": "braces",
+      "openapi": "openapi/openapi.yaml",
+      "pages": [{ "page": "api-overview", "icon": "book-open" }]
+    }
+    ```
+
+    The `pages` list holds your own pages for the group, such as an overview. SaturnDocs adds a page for each operation to the group.
+  </Step>
+  <Step title="Check the specification">
+    Run the check from the repository root. The check also validates the specification.
+
+    ```bash
+    npx saturndocs@latest check docs
+    ```
+  </Step>
+</Steps>
+
+Each generated page address starts with `/api-reference/`. The rest of the address comes from the request method and path of the operation.
+
+## The API playground
+
+Each operation page has a **Try it** playground. `api.playground.layout` sets where the playground opens.
+
+| Value | Effect |
+| --- | --- |
+| `inline` | Shows the request form beside the operation. This is the default. |
+| `popup` | Opens the request form in a large dialog over the page. |
+
+```json title="docs/docs.json (excerpt)"
+{
+  "api": {
+    "playground": { "layout": "popup" }
+  }
+}
+```
+
+## The specification for agents
+
+SaturnDocs publishes each specification for AI agents. The file answers at `/api-reference/` plus the file name without its extension, plus `.openapi.json`. For example, `openapi/openapi.yaml` answers at `/api-reference/openapi.openapi.json`.
+
+Set `agents.openapi` to `false` to stop publishing the specification file.
+
+## Write an endpoint page by hand
+
+Set `api` in the frontmatter to a method and a URL. The page header shows the method and the URL, and the sidebar shows a method badge.
+
+```mdx title="docs/pages/create-item.mdx"
+---
+title: Create an item
+api: POST https://api.example.com/v1/items
+---
+
+Creates an item and returns its ID.
+```
+
+Describe the request and the response with `ParamField` and `ResponseField`:
+
+<ParamField body="name" type="string" required>
+  The name of the item.
+</ParamField>
+
+<ParamField query="limit" type="integer" default={20}>
+  The maximum number of items to return.
+</ParamField>
+
+<ResponseField name="id" type="string" required>
+  The ID of the new item.
+</ResponseField>
+
+```mdx
+<ParamField body="name" type="string" required>
+  The name of the item.
+</ParamField>
+
+<ParamField query="limit" type="integer" default={20}>
+  The maximum number of items to return.
+</ParamField>
+
+<ResponseField name="id" type="string" required>
+  The ID of the new item.
+</ResponseField>
+```
+
+`ParamField` takes one location prop: `path`, `query`, `header`, `cookie`, or `body`. The prop value is the field name. Use `name` for a field without a location.
+
+<Note>
+  A hand-written endpoint page has no playground. Use an OpenAPI group to get a playground.
+</Note>

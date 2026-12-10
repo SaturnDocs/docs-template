@@ -1,0 +1,155 @@
+---
+title: Navigation
+description: Arrange pages in groups, tabs, and nested groups, add icons, and redirect old page addresses.
+---
+
+The `navigation` object in `docs/docs.json` sets the sidebar. It also sets the order of the previous and next links at the foot of each page.
+
+## Choose a navigation shape
+
+`navigation` takes exactly 1 of these 3 keys:
+
+| Key | Use it when |
+| --- | --- |
+| `groups` | The site has one sidebar. |
+| `tabs` | The site has separate areas, such as guides and a reference. Each tab has its own sidebar. |
+| `versions` | The site documents more than one version of the product. |
+
+## Groups
+
+A group has a name, an icon, and a list of pages. The order of the list is the order in the sidebar. This excerpt is the first group of this site:
+
+```json title="docs/docs.json (excerpt)"
+{
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "icon": "rocket",
+        "pages": [
+          { "page": "index", "icon": "house" },
+          { "page": "quickstart", "icon": "zap" },
+          { "page": "development", "icon": "terminal" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Add `"collapsed": true` to a group to show it closed. The group that contains the current page always opens.
+
+## Page entries
+
+Each entry in a `pages` list takes one of these forms:
+
+| Form | Example |
+| --- | --- |
+| A page path | `"quickstart"` |
+| A page with options | `{ "page": "quickstart", "icon": "zap", "label": "Start" }` |
+| An external link | `{ "label": "Status", "href": "https://status.example.com", "external": true }` |
+| A nested group | `{ "group": "Advanced", "pages": ["guides/limits"] }` |
+| A section heading | `{ "section": "Reference", "pages": ["reference/config"] }` |
+
+`label` changes the sidebar label. Without it, the sidebar shows the page `title`.
+
+## Icons
+
+Groups, tabs, sections, and pages take an `icon`. Use a name from the Lucide icon set, such as `book-open`. You can also use the path of an image in `docs/public/`, such as `/images/product.svg`.
+
+<Tip title="Give every item an icon">
+  Add an icon to every group and every page, as this site does.
+</Tip>
+
+## Nested groups
+
+Put a group inside the `pages` list of another group. A nested group shows as a subgroup that the reader can open and close.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "group": "Guides",
+  "icon": "book-open",
+  "pages": [
+    { "page": "guides/setup", "icon": "wrench" },
+    {
+      "group": "Advanced",
+      "icon": "settings",
+      "collapsed": true,
+      "pages": [
+        { "page": "guides/scaling", "icon": "trending-up" },
+        { "page": "guides/limits", "icon": "gauge" }
+      ]
+    }
+  ]
+}
+```
+
+Add `root` to a group to make its heading a link to a page. Do not list the root page in the `pages` list of the same group.
+
+## Tabs
+
+Use `tabs` to split the site into areas. Each tab has a `tab` name, an optional `icon`, and its own `groups`. On wide screens, the tabs show in a second row of the header.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "icon": "book-open",
+        "groups": [
+          { "group": "Get started", "icon": "rocket", "pages": ["index", "quickstart"] }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "icon": "library",
+        "groups": [
+          { "group": "Configuration", "icon": "settings", "pages": ["reference/config"] }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Each tab name must be unique. Each tab needs at least 1 page or 1 OpenAPI specification.
+
+## Versions
+
+Use `versions` to keep a set of pages for each product version. Each version has a `version` name and its own `groups`. Set `"default": true` on the version that readers see first. A version selector shows at the top of the sidebar.
+
+## Redirects
+
+Add a redirect when you move or rename a page. Old links then go to the new address.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "redirects": [
+    { "source": "/setup", "destination": "/guides/setup", "permanent": true },
+    { "source": "/old-guides/*", "destination": "/guides/*", "permanent": true }
+  ]
+}
+```
+
+- `source` starts with `/`.
+- `destination` is a site path or a full URL.
+- A trailing `/*` matches a path and all paths below it.
+- `permanent` is `false` when you leave it out.
+
+## Move a page
+
+<Steps>
+  <Step title="Move the file">
+    Move `docs/pages/setup.mdx` to `docs/pages/guides/setup.mdx`.
+  </Step>
+  <Step title="Update navigation">
+    Change the entry in `docs/docs.json` from `setup` to `guides/setup`.
+  </Step>
+  <Step title="Add a redirect">
+    Add a redirect from `/setup` to `/guides/setup`.
+  </Step>
+  <Step title="Update the links">
+    Run `npx saturndocs@latest check docs`. Fix each link that the check reports.
+  </Step>
+</Steps>

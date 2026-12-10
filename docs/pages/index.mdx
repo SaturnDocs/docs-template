@@ -1,12 +1,72 @@
 ---
 title: Introduction
-description: What Your Product does and who uses it.
+description: A working SaturnDocs site that shows how to write, configure, and publish docs for people and AI agents.
 ---
 
-Replace this paragraph with the name of your product, who uses it, and the problem it solves.
+This starter kit is a complete SaturnDocs site. Each page explains one part of SaturnDocs. Each page also uses the components it describes, so you can see the result and copy the source.
 
-<Note>
-  Replace this note with one example of what a reader can do with your product.
-</Note>
+SaturnDocs publishes docs from a GitHub repository that you control. Your coding agent edits the pages, checks them with the `saturndocs` CLI, and pushes. SaturnDocs builds each push to the connected branch and publishes it. People read the site in a browser. AI agents read the same content as Markdown or through an MCP server.
 
-Follow the [quickstart](/quickstart) for your first task. See [key concepts](/concepts) for definitions.
+```mermaid
+flowchart LR
+  A[Edit pages] --> B[Run the check]
+  B --> C[Push to GitHub]
+  C --> D[SaturnDocs publishes]
+  D --> E[People and agents read]
+```
+
+## Start here
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Create your docs repository, connect it, and publish your first change.
+  </Card>
+  <Card title="Check and preview locally" icon="terminal" href="/development">
+    Install the CLI, check your pages, and preview the site on your computer.
+  </Card>
+</Columns>
+
+## Write content
+
+<Columns cols={3}>
+  <Card title="Write pages" icon="file-text" href="/write-pages">
+    Create pages, set frontmatter, and add links and images.
+  </Card>
+  <Card title="Components" icon="blocks" href="/components">
+    Add callouts, cards, steps, tabs, and accordions.
+  </Card>
+  <Card title="Code blocks" icon="code" href="/code-blocks">
+    Add titles, highlighted lines, code groups, and diagrams.
+  </Card>
+</Columns>
+
+## Configure the site
+
+<Columns cols={3}>
+  <Card title="Navigation" icon="list-tree" href="/navigation">
+    Arrange pages in groups and tabs, and redirect old addresses.
+  </Card>
+  <Card title="Design and branding" icon="palette" href="/design">
+    Choose a design and set your colors, fonts, and logo.
+  </Card>
+  <Card title="API reference" icon="braces" href="/api-reference">
+    Generate pages from an OpenAPI specification.
+  </Card>
+</Columns>
+
+## AI and agents
+
+<Columns cols={2}>
+  <Card title="Ask AI" icon="message-circle" href="/assistant">
+    Set up the assistant that answers questions from your docs.
+  </Card>
+  <Card title="Docs for agents" icon="plug" href="/agents">
+    Serve Markdown, `llms.txt`, and an MCP server to AI agents.
+  </Card>
+</Columns>
+
+## Make the site your own
+
+<Tip title="Replace these pages">
+  These pages are examples. When your site is live, replace them with pages about your product. Ask your coding agent to do it. The `AGENTS.md` file at the repository root tells the agent how.
+</Tip>

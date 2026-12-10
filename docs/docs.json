@@ -1,6 +1,6 @@
 {
-  "name": "Your Product",
-  "description": "Documentation for Your Product.",
+  "name": "Starter Kit",
+  "description": "Learn how to write, check, design, and publish docs on SaturnDocs for people and AI agents.",
   "background": "none",
   "colors": {
     "primary": "#4F46E5"
@@ -8,7 +8,8 @@
   "navigation": {
     "groups": [
       {
-        "group": "Getting started",
+        "group": "Get started",
+        "icon": "rocket",
         "pages": [
           {
             "page": "index",
@@ -19,11 +20,60 @@
             "icon": "zap"
           },
           {
-            "page": "concepts",
-            "icon": "book-open"
+            "page": "development",
+            "icon": "terminal"
           }
-        ],
-        "icon": "rocket"
+        ]
+      },
+      {
+        "group": "Write content",
+        "icon": "pen-line",
+        "pages": [
+          {
+            "page": "write-pages",
+            "icon": "file-text"
+          },
+          {
+            "page": "components",
+            "icon": "blocks"
+          },
+          {
+            "page": "code-blocks",
+            "icon": "code"
+          }
+        ]
+      },
+      {
+        "group": "Configure the site",
+        "icon": "settings",
+        "pages": [
+          {
+            "page": "navigation",
+            "icon": "list-tree"
+          },
+          {
+            "page": "design",
+            "icon": "palette"
+          },
+          {
+            "page": "api-reference",
+            "icon": "braces"
+          }
+        ]
+      },
+      {
+        "group": "AI and agents",
+        "icon": "bot",
+        "pages": [
+          {
+            "page": "assistant",
+            "icon": "message-circle"
+          },
+          {
+            "page": "agents",
+            "icon": "plug"
+          }
+        ]
       }
     ]
   },

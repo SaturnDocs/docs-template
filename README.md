@@ -1,7 +1,12 @@
 # Documentation site template
 
-Use this template to start a SaturnDocs site with an introduction, a quickstart, and a glossary.
-Replace the product name in `docs/docs.json` and the placeholder text in `docs/pages/`.
+Use this template to start a SaturnDocs site.
+The site starts as a starter kit of 11 pages in `docs/pages/`.
+The pages show how to write, check, design, and publish docs on SaturnDocs.
+Each page also uses the components that it describes.
+
+Read the starter kit, then replace its pages with pages about your product.
+Set `name` and `description` in `docs/docs.json` for your product.
 
 ## Choose a design
 

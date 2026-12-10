@@ -1,0 +1,161 @@
+---
+title: Design and branding
+description: Choose one of three designs, then set your colors, fonts, background, logo, favicon, header, and footer.
+---
+
+The look of the site comes from `docs/docs.json`. Choose a design first. Then add your brand: colors, fonts, logo, and favicon.
+
+## The three designs
+
+This template includes 3 designs. Each design is a renderer base with the name of a moon of Saturn. Each design uses your colors, fonts, logo, and dark mode settings.
+
+| Design | Layout | Ask AI button |
+| --- | --- | --- |
+| Rhea | Full-width page with a header that spans the window. A slash follows the logo. Header tabs have pill-shaped backgrounds. The current sidebar page has a filled row. | Floating button |
+| Phoebe | Centered page with the standard sidebar and table of contents. | Header button |
+| Tethys | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. | Header button |
+
+`theme.base` in `docs/docs.json` selects the design. Its value is `rhea`, `phoebe`, or `tethys`.
+
+## Switch designs
+
+The `designs/` folder at the repository root holds a kit for each design. Run the switch script from the repository root:
+
+```bash
+node designs/apply.mjs phoebe
+```
+
+Use `rhea` or `tethys` to select the other designs. The script changes these settings in `docs/docs.json`:
+
+| Setting | Rhea kit | Phoebe kit | Tethys kit |
+| --- | --- | --- | --- |
+| `theme.base` | `rhea` | `phoebe` | `tethys` |
+| `fonts.body` | Geist | Instrument Sans | Inter |
+| `fonts.heading` | Manrope | Bricolage Grotesque | Inter |
+| `fonts.mono` | JetBrains Mono | IBM Plex Mono | JetBrains Mono |
+| `background` | `none` | `linear-wash` | `none` |
+
+The script also removes `ai.triggerPlacement` and `footer.attribution`, so the defaults of the design apply. It does not change your colors, logo, or navigation.
+
+<Warning title="Set your fonts again after a switch">
+  The script replaces your fonts and background with the kit values. To keep your fonts, change `theme.base` by hand instead.
+</Warning>
+
+## Colors
+
+`colors.primary` is required. SaturnDocs builds the full color palette from it, for light mode and dark mode. Add `colors.light` or `colors.dark` to set the accent color for one mode.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "colors": {
+    "primary": "#4F46E5",
+    "dark": "#818CF8"
+  }
+}
+```
+
+SaturnDocs adjusts the generated text colors to a contrast ratio of at least 4.5:1.
+
+## Fonts
+
+Set a font for body text, headings, and code. Each font takes a `family`, a `source`, and a list of `weights`. `source` is `google` or `system`.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "fonts": {
+    "body": { "family": "Inter", "weights": [400, 500, 600] },
+    "heading": { "family": "Inter", "weights": [600, 700] },
+    "mono": { "family": "JetBrains Mono", "source": "google", "weights": [400, 500] }
+  }
+}
+```
+
+## Background and appearance
+
+`background` sets the decorative page background. Its value is `none`, `linear-wash`, `radial-grid`, or `soft-grain`.
+
+`appearance.default` sets the first mode that a new reader sees: `light`, `dark`, or `system`. Readers change the mode with the appearance toggle. To lock the site to one mode, set `appearance.strict` to `true` with `light` or `dark`.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "background": "radial-grid",
+  "appearance": { "default": "system" }
+}
+```
+
+## Logo and favicon
+
+Put the files in `docs/public/`. Use one logo for both modes, or a logo for each mode.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "logo": {
+    "light": "/logo.svg",
+    "dark": "/logo-dark.svg"
+  },
+  "favicon": "/favicon.png"
+}
+```
+
+`header.logoHeight` sets the logo height from 20 to 40 pixels. The default is 26 pixels. `header.website` sets the page that opens when a reader selects the logo.
+
+## Header placements
+
+These settings move the logo, the search field, and the Ask AI button.
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| `header.logoPlacement` | `header`, `sidebar` | `sidebar` on Tethys, `header` on the other designs |
+| `header.searchPlacement` | `header`, `sidebar` | `sidebar` on Tethys, `header` on the other designs |
+| `ai.triggerPlacement` | `header`, `floating`, `bar` | `floating` on Rhea, `header` on the other designs |
+
+The sidebar placements apply to documentation pages on wide screens. Landing pages and small screens keep the logo in the header.
+
+Add links and a call-to-action button to the header:
+
+```json title="docs/docs.json (excerpt)"
+{
+  "header": {
+    "links": [{ "label": "Support", "href": "https://example.com/support" }],
+    "cta": { "label": "Sign up", "href": "https://example.com/signup" }
+  }
+}
+```
+
+## Footer
+
+The footer takes text, links, and social links.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "footer": {
+    "text": "© 2026 Acme",
+    "links": [{ "label": "Status", "href": "https://status.example.com" }],
+    "social": [{ "icon": "github", "label": "GitHub", "href": "https://github.com/acme" }]
+  }
+}
+```
+
+Each design shows the SaturnDocs logo credit below the article. Set `footer.attribution` to `text` for a text credit, or to `off` to remove the credit.
+
+## Custom CSS
+
+Use settings first. When a setting cannot make the change, add CSS to `docs/public/theme.css`.
+
+```css title="docs/public/theme.css"
+:root {
+  --saturn-border: #e5e0d8;
+}
+
+.saturn-footer {
+  letter-spacing: 0.01em;
+}
+```
+
+- Use the public `saturn-*` names from the [styling contract](https://docs.saturndocs.com/reference/styling-contract).
+- Keep your rules outside `@layer`. Your rules then override the design without `!important`.
+- Do not use names that start with `sdinternal-`. Only public names keep working for at least 12 months after a rename.
+
+<Note>
+  The switch script stops when `docs/public/theme.css` has your own edits. `--force` deletes the file and applies the kit. Copy your edits before you use it.
+</Note>
