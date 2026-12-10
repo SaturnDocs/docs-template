@@ -12,7 +12,7 @@ Set `name` and `description` in `docs/docs.json` for your product.
 
 ## Choose a design
 
-The site starts on the Rhea design. The Phoebe and Tethys designs are also available. To switch, run this command from the repository root:
+The site starts on the Rhea design. The Phoebe, Tethys, and Mimas designs are also available. To switch, run this command from the repository root:
 
 ```sh
 node designs/apply.mjs tethys

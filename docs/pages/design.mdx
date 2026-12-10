@@ -1,21 +1,22 @@
 ---
 title: Design and branding
-description: Choose one of three designs, then set your colors, fonts, background, logo, favicon, header, and footer.
+description: Choose one of four designs, then set your colors, fonts, background, logo, favicon, header, and footer.
 ---
 
 The look of the site comes from `docs/docs.json`. Choose a design first. Then add your brand: colors, fonts, logo, and favicon.
 
-## The three designs
+## The four designs
 
-This template includes 3 designs. Each design is a renderer base with the name of a moon of Saturn. Each design uses your colors, fonts, logo, and dark mode settings.
+This template includes 4 designs. Each design is a renderer base with the name of a moon of Saturn. Each design uses your colors, fonts, logo, and dark mode settings.
 
 | Design | Layout | Ask AI button |
 | --- | --- | --- |
 | Rhea | Full-width page with a header that spans the window. A slash follows the logo. Header tabs have pill-shaped backgrounds. The current sidebar page has a filled row. | Floating button |
 | Phoebe | Centered page with the standard sidebar and table of contents. | Header button |
 | Tethys | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. | Header button |
+| Mimas | Centered page with a two-row header. The search field and the Ask AI button are in the middle of the first row, and the header tabs are on the second row. The light-mode page is white, the current sidebar page has a tinted row, the page actions are beside the title, and code blocks have frames. | Header button |
 
-`theme.base` in `docs/docs.json` selects the design. Its value is `rhea`, `phoebe`, or `tethys`.
+`theme.base` in `docs/docs.json` selects the design. Its value is `rhea`, `phoebe`, `tethys`, or `mimas`.
 
 ## Switch designs
 
@@ -25,15 +26,15 @@ The `designs/` folder at the repository root holds a kit for each design. Run th
 node designs/apply.mjs phoebe
 ```
 
-Use `rhea` or `tethys` to select the other designs. The script changes these settings in `docs/docs.json`:
+Use `rhea`, `tethys`, or `mimas` to select the other designs. The script changes these settings in `docs/docs.json`:
 
-| Setting | Rhea kit | Phoebe kit | Tethys kit |
-| --- | --- | --- | --- |
-| `theme.base` | `rhea` | `phoebe` | `tethys` |
-| `fonts.body` | Geist | Instrument Sans | Inter |
-| `fonts.heading` | Manrope | Bricolage Grotesque | Inter |
-| `fonts.mono` | JetBrains Mono | IBM Plex Mono | JetBrains Mono |
-| `background` | `none` | `linear-wash` | `none` |
+| Setting | Rhea kit | Phoebe kit | Tethys kit | Mimas kit |
+| --- | --- | --- | --- | --- |
+| `theme.base` | `rhea` | `phoebe` | `tethys` | `mimas` |
+| `fonts.body` | Geist | Instrument Sans | Inter | Inter |
+| `fonts.heading` | Manrope | Bricolage Grotesque | Inter | Inter |
+| `fonts.mono` | JetBrains Mono | IBM Plex Mono | JetBrains Mono | System font |
+| `background` | `none` | `linear-wash` | `none` | `none` |
 
 The script also removes `ai.triggerPlacement` and `footer.attribution`, so the defaults of the design apply. It does not change your colors, logo, or navigation.
 
@@ -106,10 +107,10 @@ These settings move the logo, the search field, and the Ask AI button.
 | Setting | Values | Default |
 | --- | --- | --- |
 | `header.logoPlacement` | `header`, `sidebar` | `sidebar` on Tethys, `header` on the other designs |
-| `header.searchPlacement` | `header`, `sidebar` | `sidebar` on Tethys, `header` on the other designs |
+| `header.searchPlacement` | `header`, `sidebar`, `center` | `sidebar` on Tethys, `center` on Mimas, `header` on the other designs |
 | `ai.triggerPlacement` | `header`, `floating`, `bar` | `floating` on Rhea, `header` on the other designs |
 
-The sidebar placements apply to documentation pages on wide screens. Landing pages and small screens keep the logo in the header.
+The sidebar placements apply to documentation pages on wide screens. Landing pages and small screens keep the logo in the header. `center` puts the search field and the Ask AI button in the middle of the header on wide screens, and puts the header tabs on their own row.
 
 Add links and a call-to-action button to the header:
 
