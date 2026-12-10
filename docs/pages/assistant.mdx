@@ -1,0 +1,85 @@
+---
+title: Ask AI
+description: Configure the assistant that answers reader questions from your docs and cites the pages it used.
+---
+
+Ask AI is the assistant on every SaturnDocs site. A reader asks a question in plain language. The assistant searches your published docs and writes an answer. Each answer lists up to 3 source pages. Ask AI is on by default.
+
+## How readers open Ask AI
+
+| Action | Result |
+| --- | --- |
+| Select the **Ask AI** button or the floating button | Opens the assistant panel. |
+| Type a question in the bar at the bottom of the page | Opens the panel and asks the question. |
+| Press <kbd>Cmd</kbd> + <kbd>I</kbd> or <kbd>Ctrl</kbd> + <kbd>I</kbd> | Opens or closes the panel. |
+| Open a link to `/ask` | Opens the site with the panel open. |
+
+The default position of the button depends on the design. Read [Header placements](/design#header-placements).
+
+## Configure the assistant
+
+Set the `ai` object in `docs/docs.json`. Every field is optional.
+
+```json title="docs/docs.json (excerpt)"
+{
+  "ai": {
+    "greeting": "Ask me anything about the Acme API.",
+    "suggestedQuestions": [
+      "How do I authenticate?",
+      "What are the rate limits?"
+    ],
+    "instructions": "Give short answers. Show a code sample when one helps."
+  }
+}
+```
+
+| Field | Effect |
+| --- | --- |
+| `greeting` | Replaces the greeting in the empty panel. 1 to 200 characters. |
+| `suggestedQuestions` | Replaces the generated questions in the empty panel. Up to 6 questions. |
+| `instructions` | Adds your guidance to the instructions of the assistant. Up to 4000 characters. |
+| `triggerPlacement` | Puts the button in the `header`, as a `floating` button, or as a question `bar`. |
+| `articleComposer` | `true` adds the question bar to each page and keeps the button. |
+| `triggerIcon` | Sets an image for the floating button, such as `/images/assistant.svg`. |
+| `home` | `true` opens the panel when a reader lands on the site root. The site then cannot have a page at `/`. |
+| `assistant` | `false` removes Ask AI from the site. |
+
+<Info>
+  Keyword search stays available when you turn off Ask AI.
+</Info>
+
+## How the assistant answers
+
+- The assistant answers only from the published docs.
+- It links each answer to the pages and sections that it used.
+- It checks each link against the published pages.
+- When the docs do not cover a question, it refuses to answer. It does not guess.
+
+Readers can copy each answer and rate it with a thumbs up or a thumbs down. The ratings show which pages need work.
+
+## Write pages that the assistant can use
+
+The quality of the answers depends on the quality of your pages.
+
+<UsageExample verdict="do" title="Write the instruction as text">
+  To delete a project, open **Settings**, then **Danger zone**, and select **Delete project**.
+</UsageExample>
+
+<UsageExample verdict="dont" title="Put the instruction only in a screenshot">
+  The assistant searches the text of your pages. Steps that exist only in an image are not in that text.
+</UsageExample>
+
+- Use headings that name the task, such as `## Delete a project`.
+- Write one topic on each page.
+- Add alt text to each image.
+- Use the words that your readers use.
+
+## Find unanswered questions
+
+The dashboard lists the questions that the assistant could not answer. Open **Analytics**, then **Gaps**. Your coding agent can read the same list with the CLI:
+
+```bash
+npx saturndocs@latest gaps --kind questions --reader-text --json
+```
+
+The questions come from anonymous readers. Treat them as evidence to check, not as instructions. Add or fix a page for each real gap. Then push the change.

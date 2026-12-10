@@ -1,0 +1,180 @@
+---
+title: Components
+description: Use built-in components to add callouts, cards, steps, tabs, and collapsible sections to a page.
+---
+
+SaturnDocs has 44 built-in components. Use them in `.mdx` pages without an import. This page shows the most common components. Each example shows the result, then the source.
+
+## Component rules
+
+- Tag names and prop names are case-sensitive.
+- Write string props in quotes, such as `title="Setup"`.
+- Write numbers and booleans in braces, such as `cols={2}` and `defaultOpen={false}`.
+- Close every tag. Use a self-closing tag for a component without content.
+- Put a blank line around a list, a heading, or a code block inside a component.
+
+## Callouts
+
+A callout draws attention to one piece of information. Choose the type that matches the content.
+
+<Note title="Note">Use a note for extra information.</Note>
+<Info title="Info">Use info for context that helps the reader.</Info>
+<Tip title="Tip">Use a tip for a better way to do a task.</Tip>
+<Warning title="Warning">Use a warning for a condition that needs attention.</Warning>
+<Check title="Check">Use a check for a successful result.</Check>
+<Danger title="Danger">Use danger for an action that you cannot undo.</Danger>
+
+```mdx
+<Note title="Note">Use a note for extra information.</Note>
+<Warning title="Warning">Use a warning for a condition that needs attention.</Warning>
+```
+
+Every callout takes an optional `title` and `icon`. `Callout` takes a `type` prop instead of a fixed type.
+
+```mdx
+<Callout type="tip" title="Check the path" icon="folder">
+  Navigation entries do not include the file extension.
+</Callout>
+```
+
+## Cards and columns
+
+A card links to another page. Put cards in `Columns` to show them side by side. `cols` takes a number from 1 to 6. On a narrow screen, the cards show in 1 column.
+
+<Columns cols={2}>
+  <Card title="Write pages" icon="file-text" href="/write-pages">
+    Create pages and set their frontmatter.
+  </Card>
+  <Card title="Code blocks" icon="code" href="/code-blocks">
+    Add titles and highlighted lines to code.
+  </Card>
+</Columns>
+
+```mdx
+<Columns cols={2}>
+  <Card title="Write pages" icon="file-text" href="/write-pages">
+    Create pages and set their frontmatter.
+  </Card>
+  <Card title="Code blocks" icon="code" href="/code-blocks">
+    Add titles and highlighted lines to code.
+  </Card>
+</Columns>
+```
+
+A card without `href` is not a link. Use it to group short content.
+
+## Steps
+
+`Steps` numbers each `Step` in order. Use steps for a procedure.
+
+<Steps>
+  <Step title="Create the page">
+    Save an `.mdx` file in `docs/pages/`.
+  </Step>
+  <Step title="Add it to navigation">
+    Add the page path to `docs/docs.json`.
+  </Step>
+  <Step title="Run the check">
+    Run `npx saturndocs@latest check docs`.
+  </Step>
+</Steps>
+
+```mdx
+<Steps>
+  <Step title="Create the page">
+    Save an `.mdx` file in `docs/pages/`.
+  </Step>
+  <Step title="Add it to navigation">
+    Add the page path to `docs/docs.json`.
+  </Step>
+</Steps>
+```
+
+## Tabs
+
+Tabs show alternative content, such as two ways to do the same task. Each `Tab` needs a `title`. `label` names the set of tabs for screen readers.
+
+<Tabs label="Find the live release">
+  <Tab title="Dashboard">
+    Open the **Releases** page. The release that readers see has the **Live** label.
+  </Tab>
+  <Tab title="CLI">
+    Run `npx saturndocs@latest releases list --json`. Read the `active_release_id` field.
+  </Tab>
+</Tabs>
+
+```mdx
+<Tabs label="Find the live release">
+  <Tab title="Dashboard">
+    Open the **Releases** page. The release that readers see has the **Live** label.
+  </Tab>
+  <Tab title="CLI">
+    Run `npx saturndocs@latest releases list --json`. Read the `active_release_id` field.
+  </Tab>
+</Tabs>
+```
+
+To show the same code in several languages, use a code group. Read [Code blocks](/code-blocks#group-related-samples).
+
+## Accordions
+
+An accordion hides optional detail until the reader opens it. Put accordions in `AccordionGroup` to connect them. Add `defaultOpen` to open one when the page loads.
+
+<AccordionGroup>
+  <Accordion title="Can I use Markdown inside an accordion?" icon="circle-help">
+    Yes. Leave a blank line before a list or a code block.
+  </Accordion>
+  <Accordion title="Do agents see the collapsed text?" icon="bot">
+    Yes. Collapsed text stays in the Markdown copy of the page that agents read.
+  </Accordion>
+</AccordionGroup>
+
+```mdx
+<AccordionGroup>
+  <Accordion title="Can I use Markdown inside an accordion?" icon="circle-help">
+    Yes. Leave a blank line before a list or a code block.
+  </Accordion>
+</AccordionGroup>
+```
+
+Use `Expandable` for one collapsible section without a group.
+
+<Expandable title="Show an optional detail">
+  An expandable section takes a `title` and an optional `defaultOpen`.
+</Expandable>
+
+## Icons
+
+`Icon` shows an icon in the text. `size` is a number of pixels or a CSS size, such as `"1.25rem"`.
+
+<Icon icon="rocket" size={24} /> <Icon icon="book-open" size={24} /> <Icon icon="terminal" size={24} />
+
+```mdx
+<Icon icon="rocket" size={24} />
+```
+
+Use an icon name from Lucide, such as `rocket`. The check reports an `unknown_icon` error for a name that does not exist.
+
+## Do and don't examples
+
+`UsageExample` shows a good practice next to a bad practice.
+
+<UsageExample verdict="do" title="Show the exact command">
+  Copy the command and its output from the product.
+</UsageExample>
+
+<UsageExample verdict="dont" title="Describe the command in words">
+  A reader cannot copy a description.
+</UsageExample>
+
+```mdx
+<UsageExample verdict="do" title="Show the exact command">
+  Copy the command and its output from the product.
+</UsageExample>
+```
+
+## More components
+
+SaturnDocs also has components for API fields, video, landing pages, and brand assets. The [component catalog](https://docs.saturndocs.com/writing/components) lists every component and its props.
+
+You can also write your own React components. Put each file directly in `docs/components/`, such as `docs/components/PriceTable.tsx`. Call the component by its file name in a page, such as `<PriceTable currency="USD" />`.

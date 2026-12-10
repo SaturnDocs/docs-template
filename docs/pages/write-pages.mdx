@@ -1,0 +1,137 @@
+---
+title: Write pages
+description: Create Markdown and MDX pages, set their frontmatter, and add links and images.
+---
+
+Each page is one file in `docs/pages/`. Write a `.md` file for plain Markdown. Write an `.mdx` file when the page uses a component.
+
+## Where pages live
+
+The file path sets the page address. Leave out `pages/` and the file extension.
+
+| File | Page address | Navigation entry |
+| --- | --- | --- |
+| `docs/pages/index.mdx` | `/` | `index` |
+| `docs/pages/quickstart.mdx` | `/quickstart` | `quickstart` |
+| `docs/pages/guides/setup.mdx` | `/guides/setup` | `guides/setup` |
+
+Use lowercase names with hyphens, such as `getting-started.mdx`. Do not use spaces. Do not create a `.md` file and an `.mdx` file for the same page.
+
+## Add a page
+
+<Steps>
+  <Step title="Create the file">
+    Create `docs/pages/guides/setup.mdx`. Start the file with a frontmatter block that sets the title.
+
+    ```mdx title="docs/pages/guides/setup.mdx"
+    ---
+    title: Set up your project
+    description: Configure your project for local development.
+    ---
+
+    Follow these steps to configure the project.
+    ```
+  </Step>
+  <Step title="Add the page to navigation">
+    Add `guides/setup` to a group in `docs/docs.json`. Read [Navigation](/navigation) for the options.
+  </Step>
+  <Step title="Run the check">
+    Run `npx saturndocs@latest check docs` from the repository root. Fix every error.
+  </Step>
+</Steps>
+
+<Warning>
+  Every page file must be in navigation. Every navigation entry must name a page file. The check reports an error for each mismatch.
+</Warning>
+
+## Frontmatter
+
+Frontmatter is the YAML block at the top of the page. `title` is the only required key. SaturnDocs accepts 15 keys. The check reports an error for an unknown key.
+
+| Key | Effect |
+| --- | --- |
+| `title` | Sets the page heading and the label in navigation and search. Required. |
+| `description` | Sets the meta description and the subtitle on the social image. |
+| `sidebarTitle` | Sets a shorter label for the sidebar only. |
+| `toc` | `false` hides the table of contents on the page. |
+| `noindex` | `true` keeps the page out of search engines. |
+
+Put quotes around a `description` that contains a colon.
+
+## Headings
+
+The `title` is the level-one heading of the page. Do not write a `#` heading in the page. Start sections at `##`, and do not skip a level.
+
+```mdx
+## Install the client
+
+Run the install command.
+
+### Troubleshooting
+
+Check the version of Node.js.
+```
+
+The table of contents lists the `##` and `###` headings. It shows on wide screens when the page has at least 2 of them.
+
+## Links
+
+Link to another page with its address. Do not include `pages/` or the file extension.
+
+```md
+Read the [quickstart](/quickstart).
+
+Read [Before you start](/quickstart#before-you-start).
+
+Visit [the GitHub website](https://github.com).
+```
+
+The check reports each link to a page or a heading that does not exist.
+
+## Images
+
+Put image files in `docs/public/`. Leave out `public/` in the image address. For example, `docs/public/images/setup.png` has the address `/images/setup.png`.
+
+<CodeGroup label="Image syntax">
+
+```md title="Markdown"
+![The settings page with the repository selected](/images/setup.png)
+```
+
+```mdx title="MDX with a size"
+<img src="/images/setup.png" alt="The settings page" width={800} height={450} />
+```
+
+```mdx title="MDX with a frame"
+<Frame caption="The settings page with the repository selected.">
+  <img src="/images/setup.png" alt="The settings page" />
+</Frame>
+```
+
+</CodeGroup>
+
+Write alt text that describes the image. AI agents read the alt text, not the image. Keep each instruction in the page text, not only in an image.
+
+SaturnDocs accepts PNG, JPEG, GIF, WebP, AVIF, SVG, and ICO images. The check gives an `active_content` warning for each SVG file. Review the SVG content before you commit it.
+
+## Text formatting
+
+Pages support Markdown headings, emphasis, lists, links, images, blockquotes, tables, and code blocks. Task lists and strikethrough also work.
+
+- [x] Create the page file.
+- [x] Add the page to navigation.
+- [ ] Run the check.
+
+In an MDX page, use the `kbd` element for keys. For example, press <kbd>Cmd</kbd> + <kbd>K</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd> to open search.
+
+## MDX rules
+
+MDX pages accept a fixed set of components and literal values. Follow these rules:
+
+- Do not add `import` or `export` statements.
+- Do not use JavaScript expressions, such as `title={pageTitle}`.
+- Do not use raw HTML, except `img` and `kbd`.
+- Write a literal brace as `\{`, or put it in a code span.
+- Close every component tag.
+
+Read [Components](/components) for the list of components.

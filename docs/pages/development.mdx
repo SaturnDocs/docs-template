@@ -1,0 +1,106 @@
+---
+title: Check and preview locally
+description: Install the saturndocs CLI, log in, check the site for errors, and preview it on your computer.
+---
+
+The `saturndocs` CLI checks your docs and previews the site on your computer. Run the check before every push. An error in the check fails the publish or shows readers a broken page.
+
+## Install the CLI
+
+The CLI is an npm package. It runs on macOS with Apple silicon and on Linux. On Windows, run it in WSL. It needs Node.js 22.x from 22.12.0, 24.x, or 26.x.
+
+Run the CLI with `npx`, or install it globally.
+
+<CodeGroup label="Install method">
+
+```bash title="npx"
+npx saturndocs@latest --help
+```
+
+```bash title="Global install"
+npm i -g saturndocs
+saturndocs --help
+```
+
+</CodeGroup>
+
+The examples in this starter kit use `npx saturndocs@latest`.
+
+## Log in
+
+Every CLI command needs a SaturnDocs login, including the check. Run the login command and approve the request in the browser.
+
+```bash
+npx saturndocs@latest login
+```
+
+The CLI prints a link and a code. Open the link and check that the code matches. Choose the site and the permissions, then approve. The CLI saves the login on your computer.
+
+Confirm the login:
+
+```bash
+npx saturndocs@latest auth status --json
+```
+
+<Tip title="Log in from a coding agent">
+  An agent must show the link to you before it waits. Tell the agent to run `npx saturndocs@latest login --no-wait --json`. Then tell it to run `npx saturndocs@latest login --resume --json`.
+</Tip>
+
+## Check the site
+
+Run the check from the repository root. Pass the folder that holds `docs.json`.
+
+```bash
+npx saturndocs@latest check docs
+```
+
+The check runs these steps:
+
+1. It validates `docs.json`, the page files, the components, and the links.
+2. It lints the page text for known mistakes.
+3. It builds the site with the production renderer and checks every rendered link.
+
+Each finding names a file, a line, a rule, and a fix. The check exits with code 2 when a finding is an error.
+
+| Severity | Meaning | What to do |
+| --- | --- | --- |
+| Error | The publish fails, or readers see a broken page. | Fix it. |
+| Warning | A heuristic found a possible problem. | Read the page. Fix it if the warning is correct. |
+
+Add `--json` when an agent runs the check. The result has a `findings` list and the number of errors and warnings.
+
+## Preview the site
+
+Run the `dev` command to serve the site on your computer.
+
+```bash
+npx saturndocs@latest dev docs --open
+```
+
+The command builds the site with the same renderer as production. It opens your browser and signs it in to the preview. The preview rebuilds after each change to a file.
+
+<Note>
+  The first run downloads the renderer. The download is more than 100 MB. Later runs use the cached copy.
+</Note>
+
+Local preview runs on macOS with Apple silicon, and on Linux with glibc on x64 or arm64. On another system, open a pull request to get a preview.
+
+## Preview a pull request
+
+Each pull request that changes the docs gets a preview. The preview runs at `pr-<number>--<your-address>.saturndocs.net`. SaturnDocs posts the link in a comment on the pull request. A preview never becomes the live site.
+
+Merge the pull request to publish the change.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The CLI reports that there is no login">
+    Run `npx saturndocs@latest login` and approve the request. A login stops working after 90 days without use.
+  </Accordion>
+  <Accordion title="The check reports an unknown icon">
+    Use an icon name from the Lucide icon set, such as `book-open`.
+  </Accordion>
+  <Accordion title="The check reports a page that is not in navigation">
+    Add the page to `navigation` in `docs.json`. Every page file must be in navigation.
+  </Accordion>
+</AccordionGroup>

@@ -1,18 +1,119 @@
 ---
 title: Quickstart
-description: Complete your first task with Your Product.
+description: Create a docs repository from the SaturnDocs template, connect it to your site, and publish a change.
 ---
 
-Replace this paragraph with the task name and the result you should see.
+This page takes you from a new SaturnDocs site to a published change.
+
+## Before you start
+
+- A SaturnDocs account. Sign in at [app.saturndocs.com](https://app.saturndocs.com) with an email code or a passkey.
+- A GitHub account or organization that can hold the docs repository.
+- Permission to install a GitHub App on that account or organization.
+- Node.js 22.x from 22.12.0, 24.x, or 26.x, to run the `saturndocs` CLI.
+
+## 1. Create the site and the repository
 
 <Steps>
-  <Step title="Get ready">
-    List what you need before you start, including any required tools or permissions.
+  <Step title="Create a site">
+    Open [app.saturndocs.com](https://app.saturndocs.com) and sign in. On **Name your site**, enter a site name, such as `Acme Docs`. The form shows the site address, such as `acme-docs.saturndocs.net`. You cannot change the address later. Select **Create site**.
   </Step>
-  <Step title="Run the task">
-    Replace this step with the exact action to take. Include a working example.
-  </Step>
-  <Step title="Check the result">
-    Replace this step with the output or change that confirms success.
+  <Step title="Create the docs repository">
+    Create a new repository from the `SaturnDocs/docs-template` template. Use GitHub or the terminal.
+
+    <Tabs label="Create the repository">
+      <Tab title="GitHub">
+        Open [github.com/SaturnDocs/docs-template](https://github.com/SaturnDocs/docs-template). Select **Use this template**, then **Create a new repository**. Name the repository and create it.
+      </Tab>
+      <Tab title="Terminal">
+        Run this command. Replace `acme-docs` with your repository name.
+
+        ```bash
+        gh repo create acme-docs --private --template SaturnDocs/docs-template --clone
+        ```
+      </Tab>
+    </Tabs>
+
+    The site lives in the `docs/` folder of the new repository.
   </Step>
 </Steps>
+
+<Note>
+  The dashboard setup page offers this template too, under **Starting new docs**.
+</Note>
+
+## 2. Connect the repository
+
+<Steps>
+  <Step title="Install the GitHub App">
+    On the setup page, choose **In a GitHub repository**. Select **Install** and give the SaturnDocs GitHub App access to the new repository. In a GitHub organization, an owner may need to approve the install.
+  </Step>
+  <Step title="Choose the repository and folder">
+    Choose the repository and the `main` branch. Set the **Docs path** to `docs`. Select **Check docs folder**.
+  </Step>
+  <Step title="Connect and build">
+    Select **Connect and build**. The first build starts at once. When it succeeds, the site is live at its address.
+  </Step>
+</Steps>
+
+<Warning>
+  The site is public after its first build. A private GitHub repository does not make the site private.
+</Warning>
+
+## 3. Publish a change
+
+<Steps>
+  <Step title="Log in to the CLI">
+    Run this command in the repository. The CLI prints a link and a code.
+
+    ```bash
+    npx saturndocs@latest login
+    ```
+
+    Open the link and check that the code matches. Choose your site, choose the permissions, and approve. Every CLI command needs this login, including the check.
+  </Step>
+  <Step title="Edit a page">
+    Open `docs/pages/index.mdx`. Change the first sentence and save the file.
+  </Step>
+  <Step title="Check the site">
+    Run the check from the repository root. Fix every error that it reports.
+
+    ```bash
+    npx saturndocs@latest check docs
+    ```
+  </Step>
+  <Step title="Push the change">
+    Commit the change and push it to the connected branch.
+
+    ```bash
+    git add docs/pages/index.mdx
+    git commit -m "docs: edit the introduction"
+    git push
+    ```
+  </Step>
+  <Step title="Confirm the release">
+    Read the build activity and the releases.
+
+    ```bash
+    npx saturndocs@latest activity list --json
+    npx saturndocs@latest releases list --json
+    ```
+
+    Find the `git_push` event for your commit. The change is live when its `release.release_id` is the `active_release_id`.
+  </Step>
+</Steps>
+
+<Check title="Your site is live">
+  Open your site address. The introduction shows your change.
+</Check>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Check and preview locally" icon="terminal" href="/development">
+    Preview the site on your computer before you push.
+  </Card>
+  <Card title="Write pages" icon="file-text" href="/write-pages">
+    Add your first page about your product.
+  </Card>
+</Columns>

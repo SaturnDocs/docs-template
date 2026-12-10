@@ -1,0 +1,126 @@
+---
+title: Docs for agents
+description: The Markdown files, text indexes, and MCP server that every SaturnDocs site publishes for AI agents.
+---
+
+AI agents read your docs when your customers ask them about your product. Every SaturnDocs site publishes the same content in formats that agents can read. You do not need to configure anything. Each release publishes these formats again.
+
+## What agents can read
+
+| Format | Address |
+| --- | --- |
+| A Markdown copy of each page | The page address plus `.md`, such as `/quickstart.md` |
+| An index of all pages | `/llms.txt` |
+| The full text of all pages in one file | `/llms-full.txt` |
+| An MCP server | `/mcp` |
+| Agent skills | `/.well-known/agent-skills/index.json` |
+| A statement that agents need no credentials | `/auth.md` |
+
+An agent can also request a page address with an `Accept` header that prefers `text/markdown`. The site then returns the Markdown copy.
+
+```text title="Request"
+GET /quickstart
+Accept: text/markdown
+```
+
+## The MCP server
+
+Each site serves a Model Context Protocol (MCP) server at `/mcp`. An agent connects once and can then search and read the docs. The server needs no credentials, and its tools cannot change the site.
+
+| Tool | Purpose |
+| --- | --- |
+| `search_docs` | Search the docs and return the best-matching sections. |
+| `grep_docs` | Find exact text or a regular expression. |
+| `list_docs` | List the pages by navigation group. |
+| `list_resources` | List the videos, images, downloads, and links that the docs reference. |
+| `fetch_doc` | Return the full text of one page. |
+| `ask_docs` | Ask the Ask AI assistant a question. |
+
+`ask_docs` is available only when Ask AI is on.
+
+### Connect an agent
+
+Replace `docs.example.com` with your site address.
+
+<CodeGroup label="Agent">
+
+```bash title="Claude Code"
+claude mcp add --transport http acme-docs https://docs.example.com/mcp
+```
+
+```toml title="Codex"
+[mcp_servers.acme-docs]
+url = "https://docs.example.com/mcp"
+```
+
+```json title="VS Code"
+{ "name": "Acme Docs", "type": "http", "url": "https://docs.example.com/mcp" }
+```
+
+</CodeGroup>
+
+For Cursor or another MCP client, add an HTTP MCP server with the `/mcp` address of your site.
+
+## Page actions
+
+Each documentation page has page actions. Readers use them to give a page to an AI tool. The **Copy Markdown** button sits beside the breadcrumbs. The menu next to it holds the other actions. Wide screens also list the actions under **Page tools**.
+
+| Action | Effect |
+| --- | --- |
+| **Copy Markdown**, **Copy page** | Copies the page as Markdown. |
+| **View as Markdown** | Opens the Markdown copy of the page. |
+| **Connect with MCP** | Copies the address of the MCP server. |
+| **Open in ChatGPT**, **Open in Claude**, **Open in Cursor** | Opens the page in that tool. |
+| **Connect to VS Code** | Opens VS Code with the MCP server ready to install. |
+| **Connect to Claude Code**, **Connect to Codex** | Copies the setup that adds the MCP server to that tool. |
+
+Set `contextMenu.thirdParty` to `false` to remove the entries for other tools. Set `contextMenu` to `false` to remove the menu.
+
+## Tune the agent formats
+
+The `agents` object in `docs/docs.json` changes what the site publishes for agents. Every field is optional.
+
+| Field | Effect |
+| --- | --- |
+| `agents.contentSignals` | Writes your rules for search, AI input, and AI training into `robots.txt`. |
+| `agents.webmcp` | `false` turns off the MCP tools inside the reader's browser. |
+| `agents.openapi` | `false` stops publishing your OpenAPI specification files. |
+| `agents.a2a` | `false` stops publishing the agent card. |
+
+```json title="docs/docs.json (excerpt)"
+{
+  "agents": {
+    "contentSignals": { "search": true, "aiInput": true, "aiTrain": false }
+  }
+}
+```
+
+## Publish your own agent skills
+
+An agent skill is a Markdown file that tells an agent how to do a task with your product. Add each skill as `docs/skills/<name>/SKILL.md`. SaturnDocs publishes it at `/.well-known/agent-skills/<name>/SKILL.md`.
+
+```md title="docs/skills/deploy-acme/SKILL.md"
+---
+name: deploy-acme
+description: Deploy an Acme service. Use when an agent changes an Acme environment.
+---
+
+# Deploy Acme
+
+1. Check the target environment with `acme env show`.
+2. Deploy with `acme deploy`.
+```
+
+The `name` in the frontmatter must match the folder name. Use lowercase letters, digits, and single hyphens.
+
+## See what agents read
+
+The **Analytics** page of the dashboard counts agent reads of the Markdown copies and `llms.txt`. Your coding agent can read more detail with the CLI, including the top agents and pages:
+
+```bash
+npx saturndocs@latest analytics agents --days 30 --json
+```
+
+<Tip title="Write for agents and people at once">
+  Agents read the same text as people. A clear page with exact commands helps both.
+</Tip>

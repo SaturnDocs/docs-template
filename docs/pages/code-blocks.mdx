@@ -1,0 +1,151 @@
+---
+title: Code blocks
+description: Add code with a language and a title, highlight lines, group samples, and draw diagrams.
+---
+
+Use a fenced code block for commands, configuration, and source code. Each code block has a header with the language name and a copy button.
+
+## Add a language and a title
+
+Write the language after the opening fence. Add `title="..."` to show a file name or a label.
+
+```ts title="greeting.ts"
+export function greet(name: string): string {
+  return `Hello, ${name}`;
+}
+```
+
+````mdx
+```ts title="greeting.ts"
+export function greet(name: string): string {
+  return `Hello, ${name}`;
+}
+```
+````
+
+A file name with an extension after the language also sets the title. For example, write `ts greeting.ts` after the opening fence.
+
+## Highlight lines
+
+Write line numbers in braces after the language. Use `ins` for an added line and `del` for a removed line.
+
+```ts title="config.ts" {1} del={2} ins={3}
+const retries = 3;
+const timeout = 1000;
+const timeout = 5000;
+```
+
+````mdx
+```ts title="config.ts" {1} del={2} ins={3}
+const retries = 3;
+const timeout = 1000;
+const timeout = 5000;
+```
+````
+
+| Marker | Effect |
+| --- | --- |
+| `{2}`, `{1,4}`, `{2-5}` | Highlights the lines. |
+| `ins={4}` | Marks the line as added. |
+| `del={5}` | Marks the line as removed. |
+
+## Highlight text
+
+Add a quoted string to the opening fence to highlight each match in the block. In a block without a title, the string also becomes the title.
+
+```ts title="client.ts" "apiKey"
+const client = new Client({ apiKey, baseUrl: "https://api.example.com" });
+```
+
+````mdx
+```ts title="client.ts" "apiKey"
+const client = new Client({ apiKey, baseUrl: "https://api.example.com" });
+```
+````
+
+## Show a diff
+
+Use `diff` as the language for a change.
+
+```diff
+- const timeout = 1000;
++ const timeout = 5000;
+```
+
+## Show terminal commands
+
+Shell languages, such as `bash`, `sh`, and `powershell`, show as a terminal window.
+
+```bash
+npx saturndocs@latest check docs
+```
+
+A shell block with a file name as its title shows as a file instead.
+
+## Group related samples
+
+Put fenced code blocks with titles in a `CodeGroup`. The titles become the tabs.
+
+<CodeGroup label="Package manager">
+
+```bash title="npm"
+npm install acme-client
+```
+
+```bash title="pnpm"
+pnpm add acme-client
+```
+
+```bash title="yarn"
+yarn add acme-client
+```
+
+</CodeGroup>
+
+````mdx
+<CodeGroup label="Package manager">
+
+```bash title="npm"
+npm install acme-client
+```
+
+```bash title="pnpm"
+pnpm add acme-client
+```
+
+</CodeGroup>
+````
+
+Code groups with the same tab titles in the same order switch together. The reader's choice stays after the page reloads.
+
+## Draw a diagram
+
+Write a code block with the language `mermaid`. SaturnDocs draws the diagram as an image when the site builds.
+
+```mermaid
+flowchart LR
+  A[Pull request] --> B[Preview]
+  B --> C[Merge]
+  C --> D[Live release]
+```
+
+````mdx
+```mermaid
+flowchart LR
+  A[Pull request] --> B[Preview]
+  B --> C[Merge]
+  C --> D[Live release]
+```
+````
+
+Also describe the diagram in the page text.
+
+## Limits
+
+Code blocks do not have these features:
+
+- Line numbers.
+- Collapsible sections inside a block.
+- Word wrap. A long line scrolls horizontally.
+
+Keep each line short enough to read without scrolling.
