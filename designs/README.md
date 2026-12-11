@@ -6,12 +6,12 @@ The template starts with the Rhea renderer base. Select a base with `theme.base`
 | --- | --- | --- |
 | `rhea` | Full-width page with a header that spans the window. A slash follows the logo, header tabs have pill-shaped backgrounds, and the current sidebar page has a filled row. | Floating |
 | `phoebe` | Centered page with the standard sidebar and table of contents. | Header |
-| `tethys` | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. Its grays take a trace of your primary color. | Header |
-| `mimas` | One-row header on a page up to 1920px wide. The search field and the Ask AI button form one control in the middle of the header, the tabs are at the top of the sidebar, and each page has an "Ask a question" bar at the bottom. The light-mode page is white, the current sidebar page has a tinted row, the page actions are beside the title, and code blocks have frames. | Header |
+| `tethys` | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. In light mode, its grays take a trace of your primary color. | Header |
+| `mimas` | One-row header on a page up to 1920px wide. The search field and the Ask AI button form one control in the middle of the header, the tabs are at the top of the sidebar, and each page has an "Ask a question" bar at the bottom. The light-mode page is white, the current sidebar page has a tinted row in light mode and a gray row in dark mode, the page actions are beside the title, and code blocks have frames. | Header |
 
 `rhea` replaces the former `modern` base, and `phoebe` replaces the former `classic` base. The former names still work.
 
-Each base uses your colors, fonts, logo, and dark mode settings. Each shows the SaturnDocs logo credit below the article. Set `footer.attribution` to `text` or `off` to change it. Give each navigation group and page an icon in `docs/docs.json`.
+Each base uses your colors, fonts, logo, and dark mode settings. In dark mode, every base uses neutral grays, and your primary color shows on links, the current item, buttons, and focus rings. Each shows the SaturnDocs logo credit below the article. Set `footer.attribution` to `text` or `off` to change it. Give each navigation group and page an icon in `docs/docs.json`.
 
 ## Switch bases
 
