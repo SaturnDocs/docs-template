@@ -19,6 +19,7 @@ node designs/apply.mjs tethys
 ```
 
 `designs/README.md` describes the designs.
+Each design also has a starter kit repository, with its own colors and logo: [SaturnDocs/rhea-starter](https://github.com/SaturnDocs/rhea-starter), [SaturnDocs/phoebe-starter](https://github.com/SaturnDocs/phoebe-starter), [SaturnDocs/tethys-starter](https://github.com/SaturnDocs/tethys-starter), and [SaturnDocs/mimas-starter](https://github.com/SaturnDocs/mimas-starter).
 
 ## Create the repository on GitHub
 
