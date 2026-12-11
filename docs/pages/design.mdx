@@ -14,7 +14,7 @@ This template includes 4 designs. Each design is a renderer base with the name o
 | Rhea | Full-width page with a header that spans the window. A slash follows the logo. Header tabs have pill-shaped backgrounds. The current sidebar page has a filled row. | Floating button |
 | Phoebe | Centered page with the standard sidebar and table of contents. | Header button |
 | Tethys | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. | Header button |
-| Mimas | Centered page with a two-row header. The search field and the Ask AI button are in the middle of the first row, and the header tabs are on the second row. The light-mode page is white, the current sidebar page has a tinted row, the page actions are beside the title, and code blocks have frames. | Header button |
+| Mimas | One-row header. The search field and the Ask AI button form one control in the middle of the header, and the tabs are at the top of the sidebar. The light-mode page is white, the current sidebar page has a tinted row, the page actions are beside the title, and code blocks have frames. | Header button |
 
 `theme.base` in `docs/docs.json` selects the design. Its value is `rhea`, `phoebe`, `tethys`, or `mimas`.
 
@@ -102,12 +102,13 @@ Put the files in `docs/public/`. Use one logo for both modes, or a logo for each
 
 ## Header placements
 
-These settings move the logo, the search field, and the Ask AI button.
+These settings move the logo, the search field, the tabs, and the Ask AI button.
 
 | Setting | Values | Default |
 | --- | --- | --- |
 | `header.logoPlacement` | `header`, `sidebar` | `sidebar` on Tethys, `header` on the other designs |
 | `header.searchPlacement` | `header`, `sidebar`, `center` | `sidebar` on Tethys, `center` on Mimas, `header` on the other designs |
+| `header.tabsPlacement` | `header`, `sidebar` | `sidebar` on Mimas, `header` on the other designs |
 | `ai.triggerPlacement` | `header`, `floating`, `bar` | `floating` on Rhea, `header` on the other designs |
 
 The sidebar placements apply to documentation pages on wide screens. Landing pages and small screens keep the logo in the header. `center` puts the search field and the Ask AI button in the middle of the header on wide screens, and puts the header tabs on their own row.

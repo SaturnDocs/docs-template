@@ -7,7 +7,7 @@ The template starts with the Rhea renderer base. Select a base with `theme.base`
 | `rhea` | Full-width page with a header that spans the window. A slash follows the logo, header tabs have pill-shaped backgrounds, and the current sidebar page has a filled row. | Floating |
 | `phoebe` | Centered page with the standard sidebar and table of contents. | Header |
 | `tethys` | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. Its grays take a trace of your primary color. | Header |
-| `mimas` | Centered page with a two-row header. The search field and the Ask AI button are in the middle of the first row, and the header tabs are on the second row. The light-mode page is white, the current sidebar page has a tinted row, the page actions are beside the title, and code blocks have frames. | Header |
+| `mimas` | One-row header. The search field and the Ask AI button form one control in the middle of the header, and the tabs are at the top of the sidebar. The light-mode page is white, the current sidebar page has a tinted row, the page actions are beside the title, and code blocks have frames. | Header |
 
 `rhea` replaces the former `modern` base, and `phoebe` replaces the former `classic` base. The former names still work.
 
