@@ -11,12 +11,14 @@ This template includes 4 designs. Each design is a renderer base with the name o
 
 | Design | Layout | Ask AI button |
 | --- | --- | --- |
-| Rhea | Full-width page with a header that spans the window. A slash follows the logo. Header tabs have pill-shaped backgrounds. The current sidebar page has a filled row. | Floating button |
+| Rhea | Full-width page with a header that spans the window. A slash follows the logo. Header tabs have pill-shaped backgrounds. The current sidebar page has a filled row. On phones, a bar under the header holds the navigation button and the group and title of the current page. | Floating button |
 | Phoebe | Centered page with the standard sidebar and table of contents. | Header button |
 | Tethys | Full-width page without a logo row in the header. The logo, the search field, and the theme toggle are at the top of the sidebar. The sidebar has guide lines, and code blocks have frames. | Header button |
-| Mimas | One-row header on a page up to 1920px wide. The search field and the Ask AI button form one control in the middle of the header, the tabs are at the top of the sidebar, and each page has an "Ask a question" bar at the bottom. The light-mode page is white, the current sidebar page has a tinted row in light mode and a gray row in dark mode, the page actions are beside the title, and code blocks have frames. | Header button |
+| Mimas | One-row header on a page up to 1920px wide. The search field and the Ask AI button form one control in the middle of the header, the tabs are at the top of the sidebar, and each page has an "Ask a question" bar at the bottom. The light-mode page is white, the current sidebar page has a tinted row in light mode and a gray row in dark mode, the theme toggle is a small filled button, the page actions are beside the title, and code blocks have frames. | Header button |
 
 `theme.base` in `docs/docs.json` selects the design. Its value is `rhea`, `phoebe`, `tethys`, or `mimas`.
+
+Each design is a preset of style settings. For example, Rhea uses `theme.mobileMenu: "bar"` for the phone navigation bar, and Mimas uses `theme.toggle: "filled"` for the theme toggle. A setting that you add to `theme` replaces the value of the design. Set `theme.mobileMenu` to `floating` in Rhea for a round navigation button in the lower right corner of the screen. See [Choose style settings](https://docs.saturndocs.com/theming#choose-style-settings).
 
 ## Switch designs
 
@@ -64,12 +66,14 @@ Set a font for body text, headings, and code. Each font takes a `family`, a `sou
 ```json title="docs/docs.json (excerpt)"
 {
   "fonts": {
-    "body": { "family": "Inter", "weights": [400, 500, 600] },
+    "body": { "family": "Inter", "weights": [400, 500, 600, 700] },
     "heading": { "family": "Inter", "weights": [600, 700] },
     "mono": { "family": "JetBrains Mono", "source": "google", "weights": [400, 500] }
   }
 }
 ```
+
+Bold text uses the weight 700, so list 700 in the weights of the body font. `saturndocs check` warns when the theme uses a weight that a font does not load.
 
 ## Background and appearance
 
