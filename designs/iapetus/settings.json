@@ -1,0 +1,36 @@
+{
+  "theme": {
+    "base": "iapetus"
+  },
+  "background": "none",
+  "fonts": {
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "heading": {
+      "family": "Instrument Serif",
+      "weights": [
+        400
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  },
+  "ai": {
+    "triggerPlacement": null
+  },
+  "footer": {
+    "attribution": null
+  }
+}
