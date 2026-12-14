@@ -12,14 +12,14 @@ Set `name` and `description` in `docs/docs.json` for your product.
 
 ## Choose a design
 
-The site starts on the Rhea design. The Phoebe, Tethys, Mimas, Dione, and Enceladus designs are also available. To switch, run this command from the repository root:
+The site starts on the Rhea design. The Phoebe, Tethys, Mimas, Dione, Enceladus, and Iapetus designs are also available. To switch, run this command from the repository root:
 
 ```sh
 node designs/apply.mjs tethys
 ```
 
 `designs/README.md` describes the designs.
-Each design also has a starter kit repository, with its own colors and logo: [SaturnDocs/rhea-starter](https://github.com/SaturnDocs/rhea-starter), [SaturnDocs/phoebe-starter](https://github.com/SaturnDocs/phoebe-starter), [SaturnDocs/tethys-starter](https://github.com/SaturnDocs/tethys-starter), [SaturnDocs/mimas-starter](https://github.com/SaturnDocs/mimas-starter), [SaturnDocs/dione-starter](https://github.com/SaturnDocs/dione-starter), and [SaturnDocs/enceladus-starter](https://github.com/SaturnDocs/enceladus-starter).
+Each design also has a starter kit repository, with its own colors and logo: [SaturnDocs/rhea-starter](https://github.com/SaturnDocs/rhea-starter), [SaturnDocs/phoebe-starter](https://github.com/SaturnDocs/phoebe-starter), [SaturnDocs/tethys-starter](https://github.com/SaturnDocs/tethys-starter), [SaturnDocs/mimas-starter](https://github.com/SaturnDocs/mimas-starter), [SaturnDocs/dione-starter](https://github.com/SaturnDocs/dione-starter), [SaturnDocs/enceladus-starter](https://github.com/SaturnDocs/enceladus-starter), and [SaturnDocs/iapetus-starter](https://github.com/SaturnDocs/iapetus-starter).
 
 ## Create the repository on GitHub
 
