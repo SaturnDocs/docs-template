@@ -1,0 +1,39 @@
+{
+  "theme": {
+    "base": "enceladus"
+  },
+  "background": "none",
+  "fonts": {
+    "body": {
+      "family": "Geist",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "heading": {
+      "family": "Geist",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  },
+  "ai": {
+    "triggerPlacement": null
+  },
+  "footer": {
+    "attribution": null
+  }
+}
