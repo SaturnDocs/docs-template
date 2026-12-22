@@ -25,7 +25,7 @@ Run the check below from this directory before pushing.
 
 ## Before every commit
 
-The SaturnDocs CLI needs a login for every command. If `npx saturndocs auth status --json` reports no login, run `npx saturndocs login --no-wait --json`, give the person the link and the code, then run `npx saturndocs login --resume --json`.
+`npx saturndocs validate . --json` checks the files without a login. The full check below needs one. If `npx saturndocs auth status --json` reports no login, run `npx saturndocs login --no-wait --json`, give the person the link and the code, then run `npx saturndocs login --resume --json`.
 
 Run the check from this directory and fix every error it reports. Each finding names a file, a line where one exists, a rule, and a fix.
 
